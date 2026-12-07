@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Company Profile</title>
+    <meta name="description" content="Jasa pembuatan profil perusahaan digital. Dibuka dari tautan atau kode QR tanpa mengunduh berkas, dan isinya bisa diperbarui kapan saja." />
+    <meta property="og:title" content="Digital Company Profile" />
+    <meta property="og:description" content="Jasa pembuatan profil perusahaan digital. Dibuka dari tautan atau kode QR tanpa mengunduh berkas, dan isinya bisa diperbarui kapan saja." />
+    <meta name="theme-color" content="#0b4a40" />
+    <link rel="icon" href="data:," />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="identitas.js?v=3" defer></script>
+    <script src="main.js?v=3" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="profil">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><i data-logo>Logo</i><span><b>Digital Company Profile</b><small data-nama>Nama Perusahaan</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#pakai">Cara dipakai</a><a href="#simulasi">Coba sendiri</a><a href="#bahan">Bahan</a></nav>
+        <a class="btn btn-primary" href="#kontak">Konsultasi</a>
+      </div>
+    </header>
+
+    <main id="isi"><section class="hero-foto sisi" id="atas"><div class="wrap"><div class="hf-teks"><div><p class="kicker">Untuk tender, calon klien, dan mitra</p><h1><span class="kata"><span style="--i: 0">Profil</span></span> <span class="kata"><span style="--i: 1">perusahaan</span></span> <span class="kata"><span style="--i: 2">dalam</span></span> <span class="kata"><span style="--i: 3">satu</span></span> <span class="kata"><span style="--i: 4">tautan</span></span></h1></div><div><p class="lede">Pindai kode QR atau buka tautannya. Pembaca langsung melihat layanan, proyek, dan legalitas Anda tanpa mengunduh berkas.</p><div class="cta-row"><a class="btn btn-primary" href="#simulasi">Coba profil contoh</a><a class="btn btn-line" href="https://wa.me/" data-wa="digital company profile" target="_blank" rel="noopener">Chat WhatsApp</a></div></div></div><div class="hf-foto tukar"><img class="jadi" src="hero.webp" width="1800" height="1012" fetchpriority="high" alt="HP di meja rapat menampilkan profil perusahaan, di sebelahnya dokumen penawaran dengan kode QR" /></div></div></section><section class="putih" id="pakai"><div class="wrap"><div class="belah kanan"><div class="belah-foto"><img src="qr-dekat.webp" width="1300" height="866" loading="lazy" alt="HP memindai kode QR di dokumen penawaran" /></div><div class="belah-isi"><p class="kicker">Cara dipakai</p><h2>Satu tautan untuk semua keperluan</h2><dl class="rinci"><div><dt>Dokumen tender</dt><dd>Kode QR dicetak di sampul, panitia memindai dan membaca lengkap</dd></div><div><dt>WhatsApp dan email</dt><dd>Cukup kirim tautan, tanpa lampiran besar</dd></div><div><dt>Ruang rapat</dt><dd>Profil yang sama dibuka di laptop atau proyektor</dd></div><div><dt>Data berubah</dt><dd>Diperbarui di satu tempat, tautan dan kode QR tetap</dd></div></dl><div class="qr"><img src="qr.svg" width="112" height="112" alt="Contoh kode QR" /><p><b>Contoh kode QR</b><br />Nanti kode ini membuka profil perusahaan Anda.</p></div></div></div></div></section><section id="simulasi" class=""><div class="wrap"><div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Siapa yang akan membacanya?</h2></div><p class="head-lede">Urutan bab mengikuti yang dicari pembaca. Ganti pembacanya, lalu buka babnya di HP.</p></div><div class="sim"><div class="atur"><fieldset><legend>Pembaca</legend><div class="seg empat4"><label><input type="radio" name="baca" value="tender" checked />Panitia tender</label><label><input type="radio" name="baca" value="klien" />Calon klien</label><label><input type="radio" name="baca" value="mitra" />Mitra</label><label><input type="radio" name="baca" value="karyawan" />Calon karyawan</label></div></fieldset><label class="lab" for="usaha">Nama perusahaan</label><input type="text" id="usaha" maxlength="32" placeholder="Nama Perusahaan Anda" autocomplete="off" style="margin-top: -14px" /><div><p class="lab">Urutan bab</p><ol id="urutan"></ol></div><button type="button" class="btn btn-primary" id="putar">Buka semua bab</button><small>Isi profil adalah contoh. Bab bisa ditambah atau dikurangi.</small></div><div class="gbr"><div class="model" id="model"><div class="pf-hp"><div class="pf-foto" id="foto"><small>Profil perusahaan</small><b id="nama-pf"></b></div><ol id="bab"></ol><p class="pf-kaki">Chat WhatsApp</p></div><div class="tanya"><small>Pertanyaan yang dijawab</small><b id="tanya"></b><p id="jawab"></p></div></div><p class="hasil" id="hasil" aria-live="polite"></p></div></div></div></section><section class="putih" id="bahan"><div class="wrap"><div class="kepala"><div><p class="kicker">Bahan</p><h2>Apa yang sudah Anda punya?</h2></div><p class="head-lede">Centang yang ada. Jumlahnya ikut terkirim supaya kami tahu mulai dari mana.</p></div><ul id="punya" class="muncul"><li><label><input type="checkbox" /><span><b>Logo</b><small>File vektor atau gambar besar</small></span></label></li><li><label><input type="checkbox" /><span><b>Cerita singkat</b><small>Bidang usaha dan tahun berdiri</small></span></label></li><li><label><input type="checkbox" /><span><b>Daftar layanan</b><small>Lingkup dan hasilnya</small></span></label></li><li><label><input type="checkbox" /><span><b>Foto proyek</b><small>Dengan lokasi dan tahunnya</small></span></label></li><li><label><input type="checkbox" /><span><b>Dokumen legalitas</b><small>Akta, NIB, NPWP</small></span></label></li><li><label><input type="checkbox" /><span><b>Sertifikat</b><small>Dengan masa berlakunya</small></span></label></li><li><label><input type="checkbox" /><span><b>Foto kantor atau tim</b><small>Bisa difoto belakangan</small></span></label></li><li><label><input type="checkbox" /><span><b>Profil lama</b><small>PDF, brosur, atau cetakan</small></span></label></li><li><label><input type="checkbox" /><span><b>Kontak resmi</b><small>Nama, nomor, dan alamat</small></span></label></li></ul><p class="jumlah" aria-live="polite"><b id="jumlah"></b>. <span>Yang belum ada tetap bisa dikerjakan bersama kami.</span></p></div></section><section id="cara" class=""><div class="wrap"><div class="kepala"><div><p class="kicker">Cara kerja</p><h2>Dari berkas lama ke tautan</h2></div><p class="head-lede">Profil lama dalam bentuk PDF sudah cukup untuk mulai.</p></div><ol class="waktu"><li><img src="langkah1.webp" width="1300" height="866" loading="lazy" alt="Lembar profil lama dan map berkas di meja" /><i></i><b class="no">01</b><h3>Berkas dipilah</h3><p>Data yang masih berlaku diambil, yang kedaluwarsa ditandai.</p></li><li><img src="langkah2.webp" width="1300" height="866" loading="lazy" alt="Laptop menampilkan halaman proyek di profil digital" /><i></i><b class="no">02</b><h3>Profil dibangun</h3><p>Tiap bab bisa Anda baca dan koreksi langsung di layar.</p></li><li><img src="langkah3.webp" width="1300" height="866" loading="lazy" alt="HP di atas dokumen dengan kode QR" /><i></i><b class="no">03</b><h3>Tautan dan kode QR</h3><p>Anda menerima tautan dan kode QR siap cetak.</p></li></ol></div></section><section id="biaya" class="putih"><div class="wrap"><div class="kepala"><div><p class="kicker">Lama dan biaya</p><h2>Yang membuat ringan atau berat</h2></div><p class="head-lede">Jumlah proyek dan kelengkapan bahan paling berpengaruh.</p></div><table class="data biaya muncul"><thead><tr><th scope="col">Hal</th><th scope="col">Lebih ringan</th><th scope="col">Lebih berat</th></tr></thead><tbody><tr><th scope="row">Jumlah bab</th><td data-k="Lebih ringan">Lima bab dasar</td><td data-k="Lebih berat">Bab tambahan seperti katalog atau berita</td></tr><tr><th scope="row">Proyek</th><td data-k="Lebih ringan">Beberapa proyek utama</td><td data-k="Lebih berat">Puluhan proyek dengan foto</td></tr><tr><th scope="row">Bahan</th><td data-k="Lebih ringan">Profil lama masih bisa dipakai</td><td data-k="Lebih berat">Teks dan foto dibuat dari awal</td></tr><tr><th scope="row">Bahasa</th><td data-k="Lebih ringan">Satu bahasa</td><td data-k="Lebih berat">Dua bahasa atau lebih</td></tr><tr><th scope="row">Pembaruan</th><td data-k="Lebih ringan">Data jarang berubah</td><td data-k="Lebih berat">Proyek baru ditambahkan terus</td></tr></tbody></table></div></section>
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Konsultasi</p><h2>Punya profil lama? Mulai dari situ</h2>
+            <p class="head-lede">Kirim PDF, brosur, atau fotonya lewat WhatsApp.</p>
+            <div class="siap"><h3>Yang perlu diceritakan</h3><dl class="rinci"><div><dt>Pembaca</dt><dd>Panitia tender, calon klien, atau mitra</dd></div><div><dt>Bahan</dt><dd>Profil lama, foto proyek, dan legalitas</dd></div><div><dt>Batas waktu</dt><dd>Tanggal tender atau pertemuan, kalau ada</dd></div></dl></div>
+            <p class="hubungi"><span data-kontak="whatsapp">Nomor WhatsApp</span><span data-kontak="email">Email</span><span data-kontak="website">Alamat website</span></p>
+          </div>
+          <form class="form" id="form" data-layanan="digital company profile" novalidate>
+            <p class="ikut"><span>Pilihan Anda: <b id="ikut"></b></span> <a href="#simulasi">Ubah</a></p>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Profil ini akan dipakai untuk apa?<textarea name="Kebutuhan" rows="3" placeholder="Contoh: lampiran tender bulan depan, profil PDF sudah ada"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b data-nama>Nama Perusahaan</b></p>
+        <nav aria-label="Layanan lain"><a href="../website-design/index.html">Website Design</a><a href="../company-profile-cetak/index.html">Company Profile Cetak</a><a href="../3d-visual-gambar/index.html">3D Visual (Gambar)</a><a href="../3d-visual-video/index.html">3D Visual (Video)</a><a href="../3d-simulasi/index.html">3D Simulations</a></nav>
+        <small>PT Contoh Karya dan isinya adalah contoh. Gambar meja adalah ilustrasi 3D. Foto di dalam profil contoh berlisensi CC0 atau domain publik.</small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Konsultasi</a><a class="btn btn-line" href="https://wa.me/" data-wa="digital company profile" target="_blank" rel="noopener">WhatsApp</a></div>
+  </body>
+</html>

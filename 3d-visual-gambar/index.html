@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Visual (Gambar)</title>
+    <meta name="description" content="Jasa gambar visual 3D dari gambar kerja, model, atau foto. Satu model bisa dilihat dari banyak sudut dan suasana." />
+    <meta property="og:title" content="3D Visual (Gambar)" />
+    <meta property="og:description" content="Jasa gambar visual 3D dari gambar kerja, model, atau foto. Satu model bisa dilihat dari banyak sudut dan suasana." />
+    <meta name="theme-color" content="#14506f" />
+    <link rel="icon" href="data:," />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="identitas.js?v=3" defer></script>
+    <script src="main.js?v=3" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="gambar">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><i data-logo>Logo</i><span><b>3D Visual (Gambar)</b><small data-nama>Nama Perusahaan</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#simulasi">Ganti jamnya</a><a href="#tahap">Tahapan</a><a href="#ukuran">Ukuran gambar</a></nav>
+        <a class="btn btn-primary" href="#kontak">Konsultasi</a>
+      </div>
+    </header>
+
+    <main id="isi"><section class="hero kiri" id="atas"><div class="hero-img" style="--W: 1800; --H: 1012"><img class="jadi" src="hero.webp" width="1800" height="1012" fetchpriority="high" alt="Instalasi dua tangki dengan pipa, pompa, dan lantai kerja di depan gudang" /><img class="awal2" src="awal.webp" width="1800" height="1012" alt="" /><i class="garis"></i><span class="ket">Geser garisnya</span><input type="range" id="geser" min="0" max="100" value="64" aria-label="Batas antara model polos dan gambar jadi" /></div><div class="wrap hero-teks"><div><p class="kicker">Untuk tender, proyek, dan pemasaran</p><h1><span class="kata"><span style="--i: 0">Lihat</span></span> <span class="kata"><span style="--i: 1">hasilnya</span></span> <span class="kata"><span style="--i: 2">sebelum</span></span> <span class="kata"><span style="--i: 3">dibangun</span></span></h1><p class="lede">Gambar kerja Anda kami ubah menjadi gambar yang langsung dipahami klien dan tim lapangan.</p><div class="cta-row"><a class="btn btn-primary" href="#simulasi">Ganti jam dan sudut</a><a class="btn btn-line" href="https://wa.me/" data-wa="gambar visual 3D" target="_blank" rel="noopener">Chat WhatsApp</a></div></div></div></section><section class="lingkup putih" aria-label="Dipakai untuk"><div class="wrap"><h2 class="sr">Dipakai untuk</h2><ul class="empat"><li><h3>Dokumen tender</h3><p>Panitia melihat bentuk akhirnya.</p></li><li><h3>Persetujuan klien</h3><p>Warna dan letak disepakati lebih dulu.</p></li><li><h3>Tim lapangan</h3><p>Susunan alat terlihat sebelum dipasang.</p></li><li><h3>Brosur dan website</h3><p>Produk tampil tanpa perlu difoto.</p></li></ul></div></section><section id="simulasi" class=""><div class="wrap"><div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Satu model, seharian penuh</h2></div><p class="head-lede">Geser jamnya dan ganti sudutnya. Modelnya tetap, jadi gambar baru tidak perlu dimulai dari nol.</p></div><div class="sim"><div class="atur"><div><label for="jam">Jam <output id="o-jam" for="jam"></output></label><input type="range" id="jam" min="6" max="18" step="1" value="9" /></div><fieldset><legend>Sudut</legend><div class="seg"><label><input type="radio" name="sudut" value="0" />Kiri</label><label><input type="radio" name="sudut" value="1" />Depan</label><label><input type="radio" name="sudut" value="2" checked />Kanan</label></div></fieldset><dl class="angka" id="angka"></dl><button type="button" class="btn btn-primary" id="putar">Jalankan dari pagi</button><small>Posisi matahari dihitung untuk Surabaya, 21 Juni, dengan sisi depan menghadap utara.</small></div><div class="gbr"><div class="model" id="model" data-awal="3-2"><img src="sim/3-2.webp" width="1200" height="700" loading="lazy" alt="Instalasi tangki dilihat dari sudut dan jam yang dipilih" /></div><p class="hasil" id="hasil" aria-live="polite"></p></div></div></div></section><section class="putih" id="tahap"><div class="wrap"><div class="kepala"><div><p class="kicker">Tahapan</p><h2>Dari garis menjadi gambar</h2></div><p class="head-lede">Anda melihat hasil tiap tahap, jadi koreksi bentuk selesai sebelum warna dikerjakan.</p></div><ol class="jenis empatan tahap"><li><img src="tahap1.webp" width="900" height="720" loading="lazy" alt="Gambar garis instalasi" /><div><h3><b>1</b> Gambar kerja</h3><p>Bentuk dan ukuran dibaca dari gambar Anda.</p></div></li><li><img src="tahap2.webp" width="900" height="720" loading="lazy" alt="Model polos tanpa warna" /><div><h3><b>2</b> Model</h3><p>Setiap bagian dibangun dalam tiga dimensi.</p></div></li><li><img src="tahap3.webp" width="900" height="720" loading="lazy" alt="Model dengan warna cat dan baja" /><div><h3><b>3</b> Material</h3><p>Cat, baja, dan beton diberi warna yang sesuai.</p></div></li><li><img src="tahap4.webp" width="900" height="720" loading="lazy" alt="Gambar jadi dengan cahaya matahari" /><div><h3><b>4</b> Cahaya</h3><p>Matahari, bayangan, dan lingkungan ditambahkan.</p></div></li></ol></div></section><section id="ukuran"><div class="wrap"><div class="kepala"><div><p class="kicker">Ukuran gambar</p><h2>Mau dipasang di mana?</h2></div><p class="head-lede">Gambar yang tajam di layar bisa pecah di spanduk. Sebutkan medianya dari awal.</p></div><table class="data media muncul"><thead><tr><th scope="col">Media</th><th scope="col">Dilihat dari</th><th scope="col">Ukuran gambar</th></tr></thead><tbody><tr><th scope="row">Layar presentasi</th><td>3,5 meter</td><td class="kuat">1.920 x 1.080 piksel</td></tr><tr><th scope="row">Dokumen A4</th><td>30 cm</td><td class="kuat">3.450 x 2.450 piksel</td></tr><tr><th scope="row">Poster A2</th><td>75 cm</td><td class="kuat">2.750 x 1.950 piksel</td></tr><tr><th scope="row">Banner berdiri 60 x 160 cm</th><td>1 meter</td><td class="kuat">2.100 x 5.550 piksel</td></tr><tr><th scope="row">Spanduk 4 x 1 meter</th><td>3 meter</td><td class="kuat">11.350 x 2.850 piksel</td></tr></tbody></table></div></section><section class="putih"><div class="wrap"><div class="belah"><div class="belah-foto"><img src="sim/12-1.webp" width="1200" height="700" loading="lazy" alt="Instalasi pada malam hari dengan lampu menyala" /></div><div class="belah-isi"><p class="kicker">Bahan</p><h2>Salah satu ini cukup untuk mulai</h2><dl class="rinci"><div><dt>Gambar kerja</dt><dd>PDF atau file CAD</dd></div><div><dt>Model 3D</dt><dd>Dari perangkat lunak teknik Anda</dd></div><div><dt>Foto dan ukuran</dt><dd>Untuk benda yang sudah ada</dd></div><div><dt>Sketsa</dt><dd>Untuk gagasan yang belum digambar</dd></div></dl></div></div></div></section><section id="biaya"><div class="wrap"><div class="kepala"><div><p class="kicker">Lama dan biaya</p><h2>Yang membuat ringan atau berat</h2></div><p class="head-lede">Setelah modelnya jadi, menambah sudut jauh lebih ringan.</p></div><table class="data biaya muncul"><thead><tr><th scope="col">Hal</th><th scope="col">Lebih ringan</th><th scope="col">Lebih berat</th></tr></thead><tbody><tr><th scope="row">Bahan</th><td data-k="Lebih ringan">Model 3D atau gambar kerja lengkap</td><td data-k="Lebih berat">Hanya foto atau sketsa</td></tr><tr><th scope="row">Luas objek</th><td data-k="Lebih ringan">Satu alat</td><td data-k="Lebih berat">Satu kawasan dengan bangunan dan jalan</td></tr><tr><th scope="row">Detail</th><td data-k="Lebih ringan">Dilihat utuh dari jauh</td><td data-k="Lebih berat">Dilihat dekat sampai baut dan label</td></tr><tr><th scope="row">Jumlah gambar</th><td data-k="Lebih ringan">Satu atau dua sudut</td><td data-k="Lebih berat">Banyak sudut dan suasana</td></tr><tr><th scope="row">Ukuran hasil</th><td data-k="Lebih ringan">Untuk layar</td><td data-k="Lebih berat">Untuk spanduk atau dinding</td></tr></tbody></table></div></section>
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Konsultasi</p><h2>Apa yang ingin Anda perlihatkan?</h2>
+            <p class="head-lede">Gambar kerja, foto, atau sketsa bisa menyusul di WhatsApp.</p>
+            <div class="siap"><h3>Yang perlu diceritakan</h3><dl class="rinci"><div><dt>Objek</dt><dd>Alat, bangunan, atau kawasan</dd></div><div><dt>Bahan</dt><dd>Gambar kerja, model, foto, atau sketsa</dd></div><div><dt>Media</dt><dd>Dokumen, layar, brosur, atau spanduk</dd></div></dl></div>
+            <p class="hubungi"><span data-kontak="whatsapp">Nomor WhatsApp</span><span data-kontak="email">Email</span><span data-kontak="website">Alamat website</span></p>
+          </div>
+          <form class="form" id="form" data-layanan="gambar visual 3D" novalidate>
+            <p class="ikut"><span>Pilihan Anda: <b id="ikut"></b></span> <a href="#simulasi">Ubah</a></p>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Objek apa yang ingin digambar?<textarea name="Kebutuhan" rows="3" placeholder="Contoh: instalasi pengolahan air, gambar kerja PDF sudah ada"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b data-nama>Nama Perusahaan</b></p>
+        <nav aria-label="Layanan lain"><a href="../website-design/index.html">Website Design</a><a href="../digital-company-profile/index.html">Digital Company Profile</a><a href="../company-profile-cetak/index.html">Company Profile Cetak</a><a href="../3d-visual-video/index.html">3D Visual (Video)</a><a href="../3d-simulasi/index.html">3D Simulations</a></nav>
+        <small>Instalasi di halaman ini model contoh yang kami buat sendiri, bukan proyek klien.</small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Konsultasi</a><a class="btn btn-line" href="https://wa.me/" data-wa="gambar visual 3D" target="_blank" rel="noopener">WhatsApp</a></div>
+  </body>
+</html>

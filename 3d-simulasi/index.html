@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Simulations</title>
+    <meta name="description" content="Jasa simulasi 3D untuk alur produksi, gerak mesin, urutan pemasangan, dan pelatihan operator." />
+    <meta property="og:title" content="3D Simulations" />
+    <meta property="og:description" content="Jasa simulasi 3D untuk alur produksi, gerak mesin, urutan pemasangan, dan pelatihan operator." />
+    <meta name="theme-color" content="#173a66" />
+    <link rel="icon" href="data:," />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="identitas.js?v=3" defer></script>
+    <script src="main.js?v=3" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="lini">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><i data-logo>Logo</i><span><b>3D Simulations</b><small data-nama>Nama Perusahaan</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#simulasi">Coba sendiri</a><a href="#jenis">Jenis simulasi</a><a href="#cara">Cara kerja</a></nav>
+        <a class="btn btn-primary" href="#kontak">Konsultasi</a>
+      </div>
+    </header>
+
+    <main id="isi"><section class="hero-foto tumpuk" id="atas"><div class="wrap"><div class="hf-teks"><div><p class="kicker">Untuk pabrik, gudang, dan proyek</p><h1><span class="kata"><span style="--i: 0">Coba</span></span> <span class="kata"><span style="--i: 1">pabriknya</span></span> <span class="kata"><span style="--i: 2">di</span></span> <span class="kata"><span style="--i: 3">layar,</span></span> <span class="kata"><span style="--i: 4">baru</span></span> <span class="kata"><span style="--i: 5">bangun</span></span> <span class="kata"><span style="--i: 6">di</span></span> <span class="kata"><span style="--i: 7">lapangan</span></span></h1></div><div><p class="lede">Salah letak tiang atau kurang satu robot lebih murah ditemukan di layar.</p><div class="cta-row"><a class="btn btn-primary" href="#simulasi">Coba simulasinya</a><a class="btn btn-line" href="https://wa.me/" data-wa="simulasi 3D" target="_blank" rel="noopener">Chat WhatsApp</a></div></div></div><div class="hf-foto tukar"><img class="jadi" src="hero.webp" width="2000" height="1125" fetchpriority="high" alt="Lini pengemasan dengan konveyor, dua robot kuning, pagar, dan operator di dalam pabrik" /></div></div></section><section id="simulasi" class="putih"><div class="wrap"><div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Cukup satu robot atau perlu dua?</h2></div><p class="head-lede">Tambah kotak yang datang, lalu ganti jumlah robotnya. Kotak yang tertahan berwarna merah.</p></div><div class="sim"><div class="atur"><div><label for="datang">Kotak datang <output id="o-datang" for="datang"></output></label><input type="range" id="datang" min="6" max="24" step="2" value="16" /></div><fieldset><legend>Jumlah robot</legend><div class="seg"><label><input type="radio" name="robot" value="0" checked />1 robot</label><label><input type="radio" name="robot" value="1" />2 robot</label></div></fieldset><dl class="angka" id="angka"></dl><button type="button" class="btn btn-primary" id="putar">Naikkan perlahan</button><small>Gambar menunjukkan menit ketiga, angkanya untuk satu jam. Contoh memakai 6 detik per kotak tiap robot.</small></div><div class="gbr"><div class="model" id="model" data-awal="5-0"><img src="sim/5-0.webp" width="1200" height="700" loading="lazy" alt="Lini pengemasan pada jumlah kotak dan robot yang dipilih" /></div><p class="hasil" id="hasil" aria-live="polite"></p></div></div></div></section><section id="jenis"><div class="wrap"><div class="kepala"><div><p class="kicker">Jenis simulasi</p><h2>Empat pertanyaan yang bisa dijawab</h2></div><p class="head-lede">Tiap simulasi dibuat untuk menjawab satu keputusan.</p></div><ul class="jenis layar alat empatan besar"><li><img src="jenis-alur.webp" width="1100" height="688" loading="lazy" alt="Robot menyusun kotak dari konveyor ke palet" /><div><h3>Alur produksi</h3><p>Di mana barang akan menumpuk?</p><dl><div><dt>Dihitung</dt><dd>Antrean, hasil per jam, alat tersibuk</dd></div><div><dt>Siapkan</dt><dd>Tata letak dan waktu kerja alat</dd></div></dl></div></li><li><img src="jenis-gerak.webp" width="1100" height="688" loading="lazy" alt="Lengan robot menabrak tiang bangunan, lintasannya berwarna merah" /><div><h3>Gerak mesin</h3><p>Apakah lengannya menabrak?</p><dl><div><dt>Dihitung</dt><dd>Jangkauan, celah tersempit, titik tabrakan</dd></div><div><dt>Siapkan</dt><dd>Model mesin dan urutan geraknya</dd></div></dl></div></li><li><img src="jenis-pasang.webp" width="1100" height="688" loading="lazy" alt="Forklift membawa robot tertahan pagar yang sudah terpasang" /><div><h3>Urutan pemasangan</h3><p>Alat mana yang masuk lebih dulu?</p><dl><div><dt>Dihitung</dt><dd>Langkah kerja dan jalur masuk alat</dd></div><div><dt>Siapkan</dt><dd>Gambar lokasi dan ukuran alat</dd></div></dl></div></li><li><img src="jenis-latih.webp" width="1100" height="688" loading="lazy" alt="Operator di panel kendali saat satu kotak macet di timbangan" /><div><h3>Pelatihan operator</h3><p>Apa yang dilakukan saat alarm?</p><dl><div><dt>Dihitung</dt><dd>Waktu penanganan dan langkah yang salah</dd></div><div><dt>Siapkan</dt><dd>Prosedur kerja dan foto panel</dd></div></dl></div></li></ul></div></section><section class="jalur putih kiri" id="cara" style="--n: 3"><div class="jalur-lekat"><div class="wrap"><div class="jalur-isi"><p class="kicker">Cara kerja</p><h2>Dari denah sampai keputusan</h2><ol><li class="kini"><img src="langkah1.webp" width="1300" height="866" loading="lazy" alt="Lini pengemasan dilihat dari atas sebagai model polos" /><b class="no">01</b><h3>Denah dan data dikumpulkan</h3><div><p>Letak alat, ukuran, dan waktu kerja tiap alat. Yang belum ada diukur di lokasi.</p></div></li><li><img src="langkah2.webp" width="1300" height="866" loading="lazy" alt="Model polos lini pengemasan dari samping" /><b class="no">02</b><h3>Model dibangun dan dicocokkan</h3><div><p>Hasilnya dibandingkan dengan kondisi sekarang supaya hitungannya bisa dipercaya.</p></div></li><li><img src="langkah3.webp" width="1300" height="866" loading="lazy" alt="Robot dan kotak di ujung konveyor dari dekat" /><b class="no">03</b><h3>Pilihan dibandingkan</h3><div><p>Anda melihat tiap pilihan berjalan, lengkap dengan angkanya.</p></div></li></ol><i class="laju"></i></div><div class="jalur-foto" aria-hidden="true"><img src="langkah1.webp" width="1300" height="866" loading="lazy" alt="" style="object-position: 50% 50%" class="kini" /><img src="langkah2.webp" width="1300" height="866" loading="lazy" alt="" style="object-position: 50% 50%" /><img src="langkah3.webp" width="1300" height="866" loading="lazy" alt="" style="object-position: 55% 50%" /></div></div></div></section><section id="biaya"><div class="wrap"><div class="kepala"><div><p class="kicker">Lama dan biaya</p><h2>Yang membuat ringan atau berat</h2></div><p class="head-lede">Kelengkapan data biasanya lebih menentukan daripada jumlah alat.</p></div><table class="data biaya muncul"><thead><tr><th scope="col">Hal</th><th scope="col">Lebih ringan</th><th scope="col">Lebih berat</th></tr></thead><tbody><tr><th scope="row">Data</th><td data-k="Lebih ringan">Tata letak dan waktu kerja sudah ada</td><td data-k="Lebih berat">Diukur dulu di lokasi</td></tr><tr><th scope="row">Luas</th><td data-k="Lebih ringan">Satu mesin atau satu lini</td><td data-k="Lebih berat">Satu pabrik dengan beberapa lini</td></tr><tr><th scope="row">Gerak</th><td data-k="Lebih ringan">Barang berpindah di konveyor</td><td data-k="Lebih berat">Robot, forklift, dan orang ikut bergerak</td></tr><tr><th scope="row">Pilihan</th><td data-k="Lebih ringan">Dua susunan dibandingkan</td><td data-k="Lebih berat">Banyak susunan dan jadwal</td></tr><tr><th scope="row">Hasil</th><td data-k="Lebih ringan">Video dan laporan angka</td><td data-k="Lebih berat">Simulasi yang bisa dijalankan sendiri</td></tr></tbody></table></div></section>
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Konsultasi</p><h2>Ceritakan lini atau alat Anda</h2>
+            <p class="head-lede">Data yang belum lengkap bisa menyusul di WhatsApp.</p>
+            <div class="siap"><h3>Yang perlu diceritakan</h3><dl class="rinci"><div><dt>Keputusan</dt><dd>Apa yang ingin dipastikan sebelum dibangun</dd></div><div><dt>Alat</dt><dd>Mesin, konveyor, robot, atau forklift</dd></div><div><dt>Data</dt><dd>Denah, waktu kerja, dan target per hari</dd></div></dl></div>
+            <p class="hubungi"><span data-kontak="whatsapp">Nomor WhatsApp</span><span data-kontak="email">Email</span><span data-kontak="website">Alamat website</span></p>
+          </div>
+          <form class="form" id="form" data-layanan="simulasi 3D" novalidate>
+            <p class="ikut"><span>Pilihan Anda: <b id="ikut"></b></span> <a href="#simulasi">Ubah</a></p>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Apa yang ingin disimulasikan?<textarea name="Kebutuhan" rows="3" placeholder="Contoh: lini pengemasan karton, ingin tahu perlu berapa robot"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b data-nama>Nama Perusahaan</b></p>
+        <nav aria-label="Layanan lain"><a href="../website-design/index.html">Website Design</a><a href="../digital-company-profile/index.html">Digital Company Profile</a><a href="../company-profile-cetak/index.html">Company Profile Cetak</a><a href="../3d-visual-gambar/index.html">3D Visual (Gambar)</a><a href="../3d-visual-video/index.html">3D Visual (Video)</a></nav>
+        <small>Pabrik di halaman ini model contoh yang kami buat sendiri, bukan proyek klien.</small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Konsultasi</a><a class="btn btn-line" href="https://wa.me/" data-wa="simulasi 3D" target="_blank" rel="noopener">WhatsApp</a></div>
+  </body>
+</html>

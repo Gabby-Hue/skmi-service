@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Visual (Video)</title>
+    <meta name="description" content="Jasa video visual 3D dari gambar kerja atau model, untuk presentasi tender, pameran, dan pemasaran." />
+    <meta property="og:title" content="3D Visual (Video)" />
+    <meta property="og:description" content="Jasa video visual 3D dari gambar kerja atau model, untuk presentasi tender, pameran, dan pemasaran." />
+    <meta name="theme-color" content="#221e1b" />
+    <link rel="icon" href="data:," />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="identitas.js?v=3" defer></script>
+    <script src="main.js?v=3" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="film">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><i data-logo>Logo</i><span><b>3D Visual (Video)</b><small data-nama>Nama Perusahaan</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#simulasi">Susun video</a><a href="#cara">Cara kerja</a><a href="#bentuk">Bentuk layar</a></nav>
+        <a class="btn btn-primary" href="#kontak">Konsultasi</a>
+      </div>
+    </header>
+
+    <main id="isi"><section class="hero" id="atas"><div class="hero-img"><video id="film-hero" src="film.mp4" poster="poster.webp" muted loop playsinline preload="auto" aria-label="Film 3D: kamera terbang di atas pabrik lalu mengelilingi instalasi tangki"></video><button type="button" class="btn btn-line" id="jeda">Jeda film</button></div><div class="wrap hero-teks"><div><p class="kicker">Untuk tender, pameran, dan pemasaran</p><h1><span class="kata"><span style="--i: 0">Ajak</span></span> <span class="kata"><span style="--i: 1">klien</span></span> <span class="kata"><span style="--i: 2">berkeliling</span></span> <span class="kata"><span style="--i: 3">sebelum</span></span> <span class="kata"><span style="--i: 4">dibangun</span></span></h1><p class="lede">Video 3D dari gambar kerja Anda. Klien melihat letak, ukuran, dan susunan alat dalam hitungan detik.</p><div class="cta-row"><a class="btn btn-primary" href="#simulasi">Susun video Anda</a><a class="btn btn-line" href="https://wa.me/" data-wa="video visual 3D" target="_blank" rel="noopener">Chat WhatsApp</a></div></div></div></section><section class="lingkup putih" aria-label="Yang bisa diperlihatkan"><div class="wrap"><h2 class="sr">Yang bisa diperlihatkan</h2><ul class="empat"><li><h3>Letak</h3><p>Dari udara, di dalam kawasan.</p></li><li><h3>Susunan</h3><p>Kamera mengelilingi seluruh alat.</p></li><li><h3>Detail</h3><p>Bagian penting dilihat dari dekat.</p></li><li><h3>Waktu</h3><p>Siang berganti sore atau malam.</p></li></ul></div></section><section id="simulasi" class=""><div class="wrap"><div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Susun videonya di sini</h2></div><p class="head-lede">Pilih bentuk layar dan durasi. Tekan adegan di pita film untuk melompat ke sana.</p></div><div class="sim"><div class="atur rapat-atur"><fieldset><legend>Bentuk layar</legend><div class="seg"><label><input type="radio" name="bentuk" value="lebar" checked />16:9</label><label><input type="radio" name="bentuk" value="tegak" />9:16</label><label><input type="radio" name="bentuk" value="persegi" />1:1</label></div></fieldset><div><label for="durasi">Durasi <output id="o-durasi" for="durasi"></output></label><input type="range" id="durasi" min="15" max="60" step="15" value="30" /></div><label class="lab" for="naskah">Narasi</label><textarea id="naskah" rows="2" placeholder="Tulis narasinya, jumlah katanya dihitung" style="margin-top: -14px"></textarea><dl class="angka" id="angka"></dl><button type="button" class="btn btn-primary" id="putar">Putar film</button><small>Narasi dihitung 130 kata per menit. Film contoh 16 detik, jadi lama adegannya tidak sama dengan di pita.</small></div><div class="gbr"><div class="model" id="model"><video id="film" src="film.mp4" poster="poster.webp" muted loop playsinline preload="metadata" aria-label="Film contoh 16 detik"></video><i id="bingkai"></i></div><ol id="pita" aria-label="Susunan adegan"></ol><p class="hasil" id="hasil" aria-live="polite"></p></div></div></div></section><section id="cara" class="putih"><div class="wrap"><div class="kepala"><div><p class="kicker">Cara kerja</p><h2>Gerakannya Anda setujui dulu</h2></div><p class="head-lede">Render penuh memakan waktu paling lama, jadi gerak kamera diperiksa lebih dulu.</p></div><ol class="waktu"><li><img src="langkah1.webp" width="1280" height="720" loading="lazy" alt="Gambar garis adegan instalasi" /><i></i><b class="no">01</b><h3>Naskah adegan</h3><p>Urutan gambar, gerak kamera, dan teks disepakati.</p></li><li><img src="langkah2.webp" width="1280" height="720" loading="lazy" alt="Adegan yang sama dengan model polos" /><i></i><b class="no">02</b><h3>Versi kasar</h3><p>Video dengan model polos untuk memeriksa gerak dan tempo.</p></li><li><img src="langkah3.webp" width="1280" height="720" loading="lazy" alt="Adegan yang sama setelah jadi" /><i></i><b class="no">03</b><h3>Video jadi</h3><p>Material, cahaya, suara, dan teks dipasang, lalu dirender penuh.</p></li></ol></div></section><section id="bentuk"><div class="wrap"><div class="kepala"><div><p class="kicker">Bentuk layar</p><h2>Diputar di mana?</h2></div><p class="head-lede">Bentuk layar menentukan apa yang masuk gambar, jadi dipilih sebelum kamera diatur.</p></div><ul class="rasio muncul"><li><div class="r"><img src="adegan-keliling.webp" width="720" height="405" loading="lazy" alt="Adegan dalam bentuk layar lebar" /></div><h3>16:9</h3><p>Presentasi, layar pameran, YouTube</p></li><li><div class="r"><img src="adegan-detail.webp" width="720" height="405" loading="lazy" alt="Adegan dalam bentuk persegi" /></div><h3>1:1</h3><p>Unggahan media sosial</p></li><li><div class="r"><img src="adegan-sore.webp" width="720" height="405" loading="lazy" alt="Adegan dalam bentuk tegak" /></div><h3>9:16</h3><p>Status WhatsApp, Reels</p></li></ul></div></section><section id="biaya" class="putih"><div class="wrap"><div class="kepala"><div><p class="kicker">Lama dan biaya</p><h2>Yang membuat ringan atau berat</h2></div><p class="head-lede">Tiap detik video terdiri dari 24 gambar yang dirender satu per satu.</p></div><table class="data biaya muncul"><thead><tr><th scope="col">Hal</th><th scope="col">Lebih ringan</th><th scope="col">Lebih berat</th></tr></thead><tbody><tr><th scope="row">Bahan</th><td data-k="Lebih ringan">Model 3D atau gambar kerja lengkap</td><td data-k="Lebih berat">Hanya foto atau sketsa</td></tr><tr><th scope="row">Durasi</th><td data-k="Lebih ringan">15 detik dengan satu pesan</td><td data-k="Lebih berat">60 detik dengan beberapa area</td></tr><tr><th scope="row">Yang bergerak</th><td data-k="Lebih ringan">Hanya kamera</td><td data-k="Lebih berat">Alat, cairan, dan orang ikut bergerak</td></tr><tr><th scope="row">Suara</th><td data-k="Lebih ringan">Musik saja</td><td data-k="Lebih berat">Narasi dan teks dua bahasa</td></tr><tr><th scope="row">Bentuk layar</th><td data-k="Lebih ringan">Satu bentuk</td><td data-k="Lebih berat">Lebar, tegak, dan persegi</td></tr></tbody></table></div></section>
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Konsultasi</p><h2>Apa yang ingin Anda perlihatkan?</h2>
+            <p class="head-lede">Bentuk layar dan durasi yang Anda pilih ikut terkirim.</p>
+            <div class="siap"><h3>Yang perlu diceritakan</h3><dl class="rinci"><div><dt>Objek</dt><dd>Alat, bangunan, atau kawasan</dd></div><div><dt>Bahan</dt><dd>Gambar kerja, model 3D, atau foto</dd></div><div><dt>Acara</dt><dd>Tanggal presentasi atau pameran, kalau ada</dd></div></dl></div>
+            <p class="hubungi"><span data-kontak="whatsapp">Nomor WhatsApp</span><span data-kontak="email">Email</span><span data-kontak="website">Alamat website</span></p>
+          </div>
+          <form class="form" id="form" data-layanan="video visual 3D" novalidate>
+            <p class="ikut"><span>Pilihan Anda: <b id="ikut"></b></span> <a href="#simulasi">Ubah</a></p>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Objek apa yang ingin divideokan?<textarea name="Kebutuhan" rows="3" placeholder="Contoh: lini produksi baru untuk pameran, model 3D sudah ada"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b data-nama>Nama Perusahaan</b></p>
+        <nav aria-label="Layanan lain"><a href="../website-design/index.html">Website Design</a><a href="../digital-company-profile/index.html">Digital Company Profile</a><a href="../company-profile-cetak/index.html">Company Profile Cetak</a><a href="../3d-visual-gambar/index.html">3D Visual (Gambar)</a><a href="../3d-simulasi/index.html">3D Simulations</a></nav>
+        <small>Pabrik dan instalasi di film ini model contoh yang kami buat sendiri, bukan proyek klien.</small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Konsultasi</a><a class="btn btn-line" href="https://wa.me/" data-wa="video visual 3D" target="_blank" rel="noopener">WhatsApp</a></div>
+  </body>
+</html>
