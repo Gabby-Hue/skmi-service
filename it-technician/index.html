@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teknisi IT: komputer, jaringan, printer, dan CCTV kantor</title>
+    <meta name="description" content="Teknisi untuk kantor dan pabrik tanpa staf IT: gangguan harian, perawatan berkala, dan cadangan data. Coba lacak gangguannya di halaman ini." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="#lacak">Teknisi IT</a>
+      <nav aria-label="Bagian halaman"><a href="#data">Cadangan data</a><a href="#jam">Jam yang hilang</a><a href="#layanan">Yang ditangani</a></nav>
+      <a class="btn" href="#kontak">Minta teknisi</a>
+    </header>
+    <main>
+      <section class="hero" id="lacak">
+        <div class="side">
+          <h1>Ada yang rusak di kantor ini. Coba cari titiknya.</h1>
+          <p>Kami mengurus komputer, jaringan, printer, dan CCTV untuk kantor tanpa staf IT. Pilih satu keluhan, lalu klik perangkat untuk memeriksanya.</p>
+          <div class="cases" id="cases" role="group" aria-label="Keluhan"></div>
+          <div class="note">
+            <p id="say" aria-live="polite"></p>
+            <div class="acts"><button type="button" class="btn" id="fix" hidden>Perbaiki</button><button type="button" class="btn2" id="auto">Biar teknisi yang melacak</button></div>
+          </div>
+        </div>
+        <div class="map" id="map"><svg id="wires" aria-hidden="true"></svg></div>
+        <div class="log">
+          <h2>Catatan tiket</h2>
+          <p id="log-empty">Setiap gangguan yang selesai dicatat di sini: penyebab, tindakan, dan titik yang diperiksa.</p>
+          <ol id="log"></ol>
+        </div>
+      </section>
+
+      <section class="data" id="data">
+        <div>
+          <h2>Hard disk rusak di hari ke-<output id="d-out">18</output></h2>
+          <p class="lede">Yang hilang adalah pekerjaan sejak cadangan terakhir. Ganti jadwalnya dan geser harinya.</p>
+          <fieldset class="seg" id="freq"><legend>Data dicadangkan</legend>
+            <label><input type="radio" name="freq" value="0" /><span>Tidak pernah</span></label><label><input type="radio" name="freq" value="7" checked /><span>Tiap minggu</span></label><label><input type="radio" name="freq" value="1" /><span>Tiap malam</span></label>
+          </fieldset>
+          <label class="rng">Hari kerusakan<input type="range" id="d-in" min="1" max="30" value="18" /></label>
+        </div>
+        <div><div class="days" id="days" aria-hidden="true"></div><p class="res" id="d-res" aria-live="polite"></p></div>
+      </section>
+
+      <section class="cost" id="jam">
+        <h2>Gangguan kecil dibayar dengan jam kerja</h2>
+        <div class="calc">
+          <label class="rng"><span>Orang yang terhenti <output id="o1"></output></span><input type="range" id="r1" min="1" max="50" value="8" /></label>
+          <label class="rng"><span>Gangguan per bulan <output id="o2"></output></span><input type="range" id="r2" min="1" max="20" value="4" /></label>
+          <label class="rng"><span>Lama tiap gangguan <output id="o3"></output></span><input type="range" id="r3" min="10" max="240" step="10" value="50" /></label>
+          <p class="total"><strong id="hours"></strong><span id="hours-s"></span></p>
+        </div>
+      </section>
+
+      <section class="serv" id="layanan">
+        <h2>Colokkan yang Anda butuhkan</h2>
+        <p class="lede">Bisa per panggilan atau kontrak bulanan. Pilihan di sini langsung masuk ke formulir.</p>
+        <div class="ports" id="ports"></div>
+      </section>
+
+      <section class="contact" id="kontak">
+        <div>
+          <h2>Minta teknisi</h2>
+          <p class="lede">Formulir ini menyusun pesan WhatsApp, jadi Anda langsung terhubung dengan orang.</p>
+          <div class="faq">
+            <details><summary>Berapa cepat teknisi datang?</summary><p>Waktu tanggap ditulis di kontrak dan dibedakan menurut tingkat gangguan. Tanpa kontrak, jadwal mengikuti ketersediaan teknisi.</p></details>
+            <details><summary>Bisa di luar jam kerja?</summary><p>Bisa dengan perjanjian, misalnya untuk pabrik tiga shift.</p></details>
+            <details><summary>Bagaimana dengan data di komputer kami?</summary><p>Teknisi hanya membuka yang diperlukan. Akses jarak jauh selalu meminta izin pengguna.</p></details>
+          </div>
+        </div>
+        <form class="ask" data-service="IT Technician" novalidate>
+          <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+          <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+          <fieldset><legend>Yang dibutuhkan</legend><div class="opts" id="opts"></div></fieldset>
+          <label>Jumlah komputer<select name="pilih" data-label="Jumlah komputer"><option>1 sampai 10</option><option>11 sampai 30</option><option>31 sampai 100</option><option>Lebih dari 100</option></select></label>
+          <label>Catatan (opsional)<textarea name="catatan"></textarea></label>
+          <p class="from-sim" hidden></p>
+          <button class="btn" type="submit">Susun pesan WhatsApp</button>
+          <div class="ask-out" hidden><p></p><button type="button" class="btn2 ask-copy">Salin pesan</button></div>
+          <div class="ask-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>Kantor, gangguan, dan tiket di halaman ini adalah simulasi.</p>
+      <p>Layanan lain: <a href="../project-documentations/index.html">Project Documentations</a>, <a href="../video-editing/index.html">Video Editing</a>, <a href="../presentation-materials/index.html">Presentation Materials</a>, <a href="../digital-industrial/index.html">Digital Industrial</a>, <a href="../sharing-knowledge/index.html">Sharing Knowledge</a>, <a href="../internet-of-things/index.html">IoT</a>, <a href="../in-house-research/index.html">In House Research</a></p>
+    </footer>
+  </body>
+</html>

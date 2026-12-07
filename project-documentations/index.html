@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dokumentasi Proyek: foto, laporan, dan as-built sejak hari pertama</title>
+    <meta name="description" content="Kami mencatat proyek Anda sejak hari pertama: foto lapangan, laporan progres, gambar as-built, sampai berkas serah terima. Geser waktunya dan lihat bedanya." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Dosis:wght@400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <div class="sheet">
+      <header class="zones">
+        <a class="logo" href="#proyek">Dokumentasi Proyek</a>
+        <nav aria-label="Bagian halaman"><a href="#asbuilt">As-built</a><a href="#cari">Cari dokumen</a><a href="#lingkup">Lingkup</a><a class="cta" href="#kontak">Konsultasikan proyek</a></nav>
+      </header>
+
+      <main>
+        <section class="hero" id="proyek">
+          <div class="draw">
+            <h1>Pondasi yang sudah tertutup tidak bisa difoto lagi.</h1>
+            <p class="lede">Karena itu kami mencatat sejak hari pertama. Geser waktunya dan lihat dokumen apa yang sempat terkumpul.</p>
+            <svg id="site" viewBox="-205 -205 580 480" role="img" aria-label="Gambar isometrik bangunan gudang yang dibangun bertahap"></svg>
+            <div class="time">
+              <button type="button" id="run" class="btn">Putar proyek</button>
+              <label><span id="week-l">Minggu 0</span><input type="range" id="week" min="0" max="26" step="0.1" value="0" aria-label="Minggu proyek" /></label>
+            </div>
+          </div>
+
+          <div class="reg">
+            <fieldset class="mode" id="mode">
+              <legend>Kapan dokumen dikerjakan?</legend>
+              <label><input type="radio" name="mode" value="awal" checked /><span>Sejak awal</span></label>
+              <label><input type="radio" name="mode" value="akhir" /><span>Dikejar di akhir</span></label>
+            </fieldset>
+            <ol id="docs"></ol>
+            <div class="under">
+              <div class="snap" id="snap" hidden>
+                <svg id="snap-svg" viewBox="-205 -205 580 480" aria-hidden="true"></svg>
+                <p><b id="snap-t"></b><span id="snap-d"></span></p>
+                <button type="button" id="snap-x">Tutup</button>
+              </div>
+              <p class="sum" id="sum" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="asb" id="asbuilt">
+          <div class="plan">
+            <svg id="plan" viewBox="0 0 760 440" role="img" aria-label="Denah jalur pipa dari pompa ke tangki dengan tanda perubahan"></svg>
+            <label class="chk"><input type="checkbox" id="ghost" checked /><span>Tampilkan jalur rencana</span></label>
+          </div>
+          <div>
+            <h2>Yang terpasang tidak selalu sama dengan gambar</h2>
+            <p class="lede">Setiap perubahan di lapangan digambar saat terjadi, lengkap dengan alasannya. Pilih revisinya.</p>
+            <div class="revs" id="revs" role="group" aria-label="Revisi gambar"></div>
+          </div>
+        </section>
+
+        <section class="find" id="cari">
+          <h2>Auditor bertanya. Berapa lama Anda mencari?</h2>
+          <p class="lede">Setiap berkas punya nomor, area, dan tanggal. Coba cari di register contoh ini.</p>
+          <div class="bar">
+            <label>Cari dokumen<input id="q" type="search" placeholder="pompa, uji, pondasi" autocomplete="off" /></label>
+            <div class="kinds" id="kinds" role="group" aria-label="Jenis dokumen"></div>
+          </div>
+          <p class="count" id="count" aria-live="polite"></p>
+          <div class="scroll"><table><thead><tr><th scope="col">Nomor</th><th scope="col">Judul</th><th scope="col">Area</th><th scope="col">Minggu</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+
+        <section class="scope" id="lingkup">
+          <h2>Ambil semuanya, atau yang belum tertangani saja</h2>
+          <dl>
+            <div><dt>Foto dan video lapangan</dt><dd>Terjadwal, berketerangan tanggal, area, dan pekerjaan.</dd></div>
+            <div><dt>Laporan progres</dt><dd>Harian, mingguan, dan bulanan dengan kurva S dan kendala.</dd></div>
+            <div><dt>Gambar as-built</dt><dd>Diperbarui mengikuti lapangan, dengan riwayat revisi.</dd></div>
+            <div><dt>Berita acara dan hasil uji</dt><dd>Checklist inspeksi, pengujian, dan tanda tangan.</dd></div>
+            <div><dt>Register dan penomoran</dt><dd>Daftar induk, transmittal, dan status persetujuan.</dd></div>
+            <div><dt>Berkas serah terima</dt><dd>Manual, garansi, dan arsip akhir, cetak dan digital.</dd></div>
+          </dl>
+        </section>
+
+        <section class="contact" id="kontak">
+          <div>
+            <h2>Proyek Anda sedang di minggu ke berapa?</h2>
+            <p class="lede">Formulir ini menyusun pesan WhatsApp, jadi Anda langsung berbicara dengan orang.</p>
+            <div class="faq">
+              <details><summary>Proyek sudah berjalan setengah. Masih bisa?</summary><p>Bisa. Kami menata dokumen yang ada, menandai yang kurang, lalu mencatat sisa pekerjaannya.</p></details>
+              <details><summary>Apakah tim Anda selalu di lapangan?</summary><p>Tidak. Kunjungan mengikuti tahap pekerjaan. Di antaranya, pengawas Anda mengirim foto dengan format yang kami siapkan.</p></details>
+              <details><summary>Bagaimana kerahasiaannya?</summary><p>Berkas hanya bisa dibuka orang yang Anda tunjuk. Perjanjian kerahasiaan bisa ditandatangani sebelum mulai.</p></details>
+            </div>
+          </div>
+          <form class="ask" data-service="Project Documentations" novalidate>
+            <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+            <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+            <fieldset><legend>Yang dibutuhkan</legend><div class="opts">
+              <label><input type="checkbox" value="Foto lapangan" />Foto lapangan</label><label><input type="checkbox" value="Laporan progres" />Laporan</label><label><input type="checkbox" value="As-built" />As-built</label><label><input type="checkbox" value="Berkas serah terima" />Serah terima</label>
+            </div></fieldset>
+            <label>Tahap proyek<select name="pilih" data-label="Tahap proyek"><option>Belum mulai</option><option>Sedang berjalan</option><option>Hampir selesai</option><option>Sudah selesai, dokumen belum</option></select></label>
+            <label>Catatan (opsional)<textarea name="catatan"></textarea></label>
+            <p class="from-sim" hidden></p>
+            <button class="btn" type="submit">Susun pesan WhatsApp</button>
+            <div class="ask-out" hidden><p></p><button type="button" class="btn2 ask-copy">Salin pesan</button></div>
+            <div class="ask-status" role="status"></div>
+          </form>
+        </section>
+      </main>
+
+      <footer>
+        <p>Proyek, nomor, dan dokumen di halaman ini adalah contoh.</p>
+        <p>Layanan lain: <a href="../video-editing/index.html">Video Editing</a>, <a href="../presentation-materials/index.html">Presentation Materials</a>, <a href="../digital-industrial/index.html">Digital Industrial</a>, <a href="../it-technician/index.html">IT Technician</a>, <a href="../sharing-knowledge/index.html">Sharing Knowledge</a>, <a href="../internet-of-things/index.html">IoT</a>, <a href="../in-house-research/index.html">In House Research</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

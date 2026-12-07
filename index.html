@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Layanan Office &amp; Industrial</title>
+    <meta name="description" content="Empat belas layanan Office &amp; Industrial. Tiap halaman punya simulasi yang bisa dicoba langsung." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@110,750&family=Barlow+Semi+Condensed:wght@600&family=Big+Shoulders+Display:wght@900&family=Dosis:wght@600&family=Familjen+Grotesk:wght@400;700&family=Rethink+Sans:wght@800&family=STIX+Two+Text:wght@500&family=Schibsted+Grotesk:wght@700&family=Shantell+Sans:wght@700&display=swap" rel="stylesheet" />
+    <style>
+      /* Tiap baris memakai warna dan huruf halaman tujuannya. */
+      * { box-sizing: border-box; margin: 0; }
+      body { font: 400 18px/1.45 "Familjen Grotesk", system-ui, sans-serif; color: #1c1c22; background: #fff; }
+      header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 40px; padding: 30px clamp(16px, 4vw, 60px) 26px; }
+      h1 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.035em; }
+      header p { max-width: 36ch; }
+      ul { list-style: none; padding: 0; }
+      li a { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px 40px; align-items: center; min-height: max(92px, calc((100vh - 130px) / 14)); padding: 14px clamp(16px, 4vw, 60px); background: var(--b); color: var(--c); text-decoration: none; transition: padding 0.3s cubic-bezier(0.3, 0.9, 0.3, 1); }
+      li a:hover, li a:focus-visible { padding-block: 34px; }
+      li a:focus-visible { outline: 4px solid var(--c); outline-offset: -8px; }
+      b { font-size: clamp(30px, 4.2vw, 60px); line-height: 1.02; letter-spacing: -0.02em; }
+      a:hover span { text-decoration: underline; text-underline-offset: 5px; }
+      @media (max-width: 700px) { li a { grid-template-columns: minmax(0, 1fr); align-content: center; } }
+      @media (prefers-reduced-motion: reduce) { li a { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header><h1>Layanan Office &amp; Industrial</h1><p>Empat belas layanan. Tiap halaman punya simulasi yang bisa dicoba langsung.</p></header>
+    <main><ul>
+      <li><a href="project-documentations/index.html" style="--b:#f3f7f9;--c:#14284b"><b style='font-family:"Dosis",sans-serif;font-weight:600'>Project Documentations</b><span>Geser waktu proyek, lihat dokumen mana yang sempat dicatat.</span></a></li>
+      <li><a href="video-editing/index.html" style="--b:#313338;--c:#f1f1ef"><b style='font-family:"Anybody",sans-serif;font-weight:750'>Video Editing</b><span>Susun klip, ganti warna, dan ubah ukuran layarnya.</span></a></li>
+      <li><a href="presentation-materials/index.html" style="--b:#b9defc;--c:#1b1f4b"><b style='font-family:"Rethink Sans",sans-serif;font-weight:800'>Presentation Materials</b><span>Rapikan slide penuh tabel menjadi satu pesan.</span></a></li>
+      <li><a href="digital-industrial/index.html" style="--b:#2c6e5b;--c:#ffffff"><b style='font-family:"Big Shoulders Display",sans-serif;font-weight:900'>Digital Industrial</b><span>Jadi operator saat mesin di lini produksi berhenti.</span></a></li>
+      <li><a href="it-technician/index.html" style="--b:#dcd6fa;--c:#231850"><b style='font-family:"Familjen Grotesk",sans-serif;font-weight:700'>IT Technician</b><span>Lacak gangguan di jaringan kantor sampai ketemu.</span></a></li>
+      <li><a href="sharing-knowledge/index.html" style="--b:#ffd25e;--c:#1d2a3a"><b style='font-family:"Shantell Sans",sans-serif;font-weight:700'>Sharing Knowledge</b><span>Susun agenda workshop di papan tulis.</span></a></li>
+      <li><a href="internet-of-things/index.html" style="--b:#c8cdd0;--c:#20272b"><b style='font-family:"Barlow Semi Condensed",sans-serif;font-weight:600'>IoT (Internet of Things)</b><span>Naikkan beban pompa sampai ponselnya berbunyi.</span></a></li>
+      <li><a href="in-house-research/index.html" style="--b:#e3efcf;--c:#20281a"><b style='font-family:"STIX Two Text",sans-serif;font-weight:500'>In House Research (R&amp;D)</b><span>Rancang batang uji, lalu patahkan.</span></a></li>
+      <li><a href="website-design/index.html" style="--b:#e6ebfa;--c:#111d4e"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Website Design</b><span>Isi nama perusahaan, lalu sempitkan layarnya.</span></a></li>
+      <li><a href="digital-company-profile/index.html" style="--b:#0b4a40;--c:#ffffff"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Digital Company Profile</b><span>Ganti pembacanya, urutan bab ikut berubah.</span></a></li>
+      <li><a href="company-profile-cetak/index.html" style="--b:#f8e6ea;--c:#471322"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Company Profile Cetak</b><span>Pilih ukuran dan halaman, lihat tebal bukunya.</span></a></li>
+      <li><a href="3d-visual-gambar/index.html" style="--b:#e0eff6;--c:#0d364b"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>3D Visual (Gambar)</b><span>Geser jamnya, satu model dilihat seharian.</span></a></li>
+      <li><a href="3d-visual-video/index.html" style="--b:#221e1b;--c:#ffb583"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>3D Visual (Video)</b><span>Pilih bentuk layar dan durasi, susun adegannya.</span></a></li>
+      <li><a href="3d-simulasi/index.html" style="--b:#e2ecf8;--c:#0e2543"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>3D Simulations</b><span>Tambah kotak, lalu tentukan perlu berapa robot.</span></a></li>
+    </ul></main>
+  </body>
+</html>

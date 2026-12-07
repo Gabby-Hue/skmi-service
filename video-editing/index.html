@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Editing: rekaman lapangan menjadi video perusahaan</title>
+    <meta name="description" content="Kirim rekaman dari kamera, drone, atau ponsel. Kami menyusun, mewarnai, dan memberi teks sampai siap diputar. Coba menyunting videonya langsung di halaman ini." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="scenes.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="editor" id="editor" data-sec="Editor" data-c="1">
+        <div class="head">
+          <p class="logo">Video Editing</p>
+          <h1 id="title">Rekamannya sudah ada. Tinggal disunting.</h1>
+          <p class="lede">Kami merapikan rekaman kamera, drone, dan ponsel menjadi video yang siap diputar. Coba sendiri: susun klipnya, ganti warnanya, ubah ukurannya.</p>
+        </div>
+
+        <div class="suite">
+          <div class="bin" role="group" aria-label="Rekaman mentah, klik untuk menambahkan">
+            <p>Rekaman</p>
+            <div id="bin"></div>
+          </div>
+
+          <div class="monitor">
+            <div class="screen" id="screen">
+              <canvas id="view" role="img" aria-label="Pratinjau video yang sedang disunting"></canvas>
+              <div class="lower" id="lower"><b></b><span></span></div>
+            </div>
+          </div>
+
+          <div class="inspector">
+            <fieldset id="ratio"><legend>Ukuran layar</legend>
+              <label><input type="radio" name="ratio" value="16:9" checked /><span><i style="--w:26px;--h:15px"></i>16:9</span></label>
+              <label><input type="radio" name="ratio" value="1:1" /><span><i style="--w:18px;--h:18px"></i>1:1</span></label>
+              <label><input type="radio" name="ratio" value="9:16" /><span><i style="--w:13px;--h:23px"></i>9:16</span></label>
+            </fieldset>
+            <fieldset id="grade"><legend>Warna</legend></fieldset>
+            <label class="chk"><input type="checkbox" id="stab" /><span>Stabilkan gambar</span></label>
+            <label class="chk"><input type="checkbox" id="txt" /><span>Tampilkan teks</span></label>
+            <label class="name">Nama di teks<input id="co" value="PT Contoh Karya" maxlength="28" autocomplete="off" /></label>
+          </div>
+
+          <div class="timeline">
+            <div class="transport">
+              <button type="button" id="play" class="key">Putar</button>
+              <span class="tc" id="tc">00:00 / 00:00</span>
+              <span class="tools" id="tools">
+                <button type="button" data-do="left">Geser kiri</button>
+                <button type="button" data-do="right">Geser kanan</button>
+                <button type="button" data-do="short">Pendekkan</button>
+                <button type="button" data-do="long">Panjangkan</button>
+                <button type="button" data-do="del">Hapus klip</button>
+              </span>
+            </div>
+            <div class="lanes" id="lanes">
+              <div class="lane lane-t" id="lane-t"><span>Teks: nama perusahaan</span></div>
+              <div class="lane lane-v" id="lane-v"></div>
+              <canvas class="lane lane-a" id="lane-a" aria-hidden="true"></canvas>
+              <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posisi putar" />
+              <i class="head-line" id="ph"></i>
+            </div>
+            <p class="hint" id="hint" aria-live="polite">Seret klip untuk mengubah urutan. Klik klip untuk memotong atau menghapusnya.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scrub" id="proses" data-sec="Proses" data-c="2">
+        <div class="stage">
+          <canvas id="s-raw" aria-hidden="true"></canvas>
+          <canvas id="s-fin" aria-hidden="true"></canvas>
+          <i class="wipe" id="wipe"></i>
+          <div class="s-lower lower" id="s-lower"><b>PT Contoh Karya</b><span>Profil fasilitas produksi</span></div>
+          <ol class="caps" id="caps">
+            <li><h2>Rekaman mentah</h2><p>Goyang, pucat, dan urutannya acak. Kami menonton semuanya dan menandai bagian yang layak.</p></li>
+            <li><h2>Susunan kasar</h2><p>Gambar distabilkan dan diurutkan menjadi cerita. Anda memeriksa alurnya sebelum kami memoles.</p></li>
+            <li><h2>Warna dan suara</h2><p>Warna antar kamera disamakan, suara bising dibersihkan, musik berlisensi dipasang.</p></li>
+            <li><h2>Teks dan revisi</h2><p>Nama, angka, dan subtitle ditambahkan. Catatan Anda dikerjakan dalam satu daftar, lalu berkas akhir dikirim.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="sizes" id="ukuran" data-sec="Ukuran" data-c="3">
+        <h2>Satu video, dibingkai ulang untuk tiap layar</h2>
+        <p class="lede">Memotong sisi kiri dan kanan saja tidak cukup. Objeknya digeser, teksnya ditata ulang, dan durasinya disesuaikan.</p>
+        <div class="trio">
+          <figure style="--r:16/9"><canvas data-size></canvas><figcaption><b>Mendatar</b>Ruang rapat, pameran, YouTube</figcaption></figure>
+          <figure style="--r:1/1"><canvas data-size></canvas><figcaption><b>Persegi</b>LinkedIn dan Instagram</figcaption></figure>
+          <figure style="--r:9/16"><canvas data-size></canvas><figcaption><b>Tegak</b>Reels, TikTok, status WhatsApp</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="kinds" id="jenis" data-sec="Jenis" data-c="4">
+        <h2>Yang biasa diminta</h2>
+        <ul>
+          <li><b>Profil perusahaan</b><span>Diputar untuk tamu, dilampirkan di tender.</span></li>
+          <li><b>Dokumentasi proyek</b><span>Dari lahan kosong sampai serah terima.</span></li>
+          <li><b>Induksi keselamatan</b><span>Ditonton pekerja dan tamu sebelum masuk area.</span></li>
+          <li><b>Tutorial kerja</b><span>Langkah mengoperasikan mesin atau aplikasi.</span></li>
+        </ul>
+      </section>
+
+      <section class="brief" id="brief" data-sec="Brief" data-c="5">
+        <div>
+          <h2>Kirim brief singkat</h2>
+          <p class="lede">Formulir ini menyusun pesan WhatsApp. Rekamannya bisa menyusul setelah kita berbicara.</p>
+          <div class="faq">
+            <details><summary>Kami belum punya rekaman.</summary><p>Pengambilan gambar bisa sekalian kami kerjakan. Biayanya dihitung terpisah dan dijadwalkan setelah brief disepakati.</p></details>
+            <details><summary>Rekaman kami hanya dari ponsel.</summary><p>Sering kali tetap layak. Kami menilai rekamannya dulu dan memberi tahu bagian yang perlu diambil ulang.</p></details>
+            <details><summary>Berapa kali revisi?</summary><p>Jumlah putarannya ditulis di penawaran. Kumpulkan catatan dari semua pihak dulu supaya putarannya tidak habis percuma.</p></details>
+          </div>
+        </div>
+        <form class="ask" data-service="Video Editing" novalidate>
+          <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+          <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+          <fieldset><legend>Jenis video</legend><div class="opts">
+            <label><input type="checkbox" value="Profil perusahaan" />Profil</label><label><input type="checkbox" value="Dokumentasi proyek" />Proyek</label><label><input type="checkbox" value="Induksi keselamatan" />Keselamatan</label><label><input type="checkbox" value="Tutorial kerja" />Tutorial</label>
+          </div></fieldset>
+          <label>Rekaman<select name="pilih" data-label="Rekaman"><option>Sudah ada</option><option>Sebagian sudah ada</option><option>Belum ada, perlu pengambilan gambar</option></select></label>
+          <label>Catatan (opsional)<textarea name="catatan"></textarea></label>
+          <p class="from-sim" hidden></p>
+          <button class="key" type="submit">Susun pesan WhatsApp</button>
+          <div class="ask-out" hidden><p></p><button type="button" class="key2 ask-copy">Salin pesan</button></div>
+          <div class="ask-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Semua gambar bergerak di halaman ini adalah ilustrasi, bukan rekaman proyek.</p>
+      <p>Layanan lain: <a href="../project-documentations/index.html">Project Documentations</a>, <a href="../presentation-materials/index.html">Presentation Materials</a>, <a href="../digital-industrial/index.html">Digital Industrial</a>, <a href="../it-technician/index.html">IT Technician</a>, <a href="../sharing-knowledge/index.html">Sharing Knowledge</a>, <a href="../internet-of-things/index.html">IoT</a>, <a href="../in-house-research/index.html">In House Research</a></p>
+    </footer>
+
+    <nav class="page-tl" id="page-tl" aria-label="Bagian halaman"><i id="page-ph"></i></nav>
+  </body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IoT: sensor dan dashboard untuk memantau mesin dari jauh</title>
+    <meta name="description" content="Kami memasang sensor di mesin Anda, mengirim datanya ke dashboard, dan mengabari ponsel Anda saat angkanya melewati batas. Coba simulasinya di halaman ini." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="logo" href="#konsol">IoT Industri</a>
+        <a class="state" id="nav-state" href="#konsol"><i></i><span>Pompa contoh: normal</span></a>
+        <nav aria-label="Bagian halaman">
+          <a href="#shift">Kenapa sensor</a>
+          <a href="#jalur">Jalur data</a>
+          <a href="#ukur">Yang diukur</a>
+        </nav>
+        <a class="btn" href="#kontak">Diskusikan titik pantau</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap intro" id="konsol">
+        <h1>Naikkan beban pompa ini. Lihat siapa yang tahu lebih dulu.</h1>
+        <p>Kami memasang sensor di mesin Anda, mengirim angkanya ke satu layar, dan mengabari ponsel Anda saat melewati batas. Pompa di bawah ini simulasi, silakan diganggu.</p>
+      </section>
+
+      <section class="wrap console" aria-label="Simulasi pemantauan pompa">
+        <div class="plant">
+          <svg viewBox="0 72 900 368" id="plant" role="img" aria-label="Skema: air dari bak dipompa ke tangki, lalu dialirkan ke proses. Empat sensor terpasang di pompa, pipa, dan tangki.">
+            <defs><clipPath id="tank-clip"><rect x="604" y="146" width="172" height="226" rx="10" /></clipPath></defs>
+            <path class="ground" d="M0 404H900" />
+            <path class="vessel" d="M34 250V386H176V250" />
+            <path class="water" id="basin" d="" />
+            <g class="pipe"><path d="M176 346H320" /><path d="M350 300V96H690V140" /><path d="M776 346H900" /></g>
+            <g class="flow"><path id="f1" d="M176 346H320" /><path id="f2" d="M350 300V96H690V140" /><path id="f3" d="M776 346H900" /></g>
+            <path class="base" d="M296 404V392H556V404" />
+            <g id="machine">
+              <path class="shaft" d="M396 346H430" />
+              <rect class="metal" x="426" y="304" width="116" height="84" rx="8" />
+              <path class="fins" d="M446 316V376M462 316V376M478 316V376M494 316V376M510 316V376" />
+              <circle class="metal" cx="350" cy="346" r="48" />
+              <g id="impeller"><path class="blade" d="M350 346Q366 326 350 312M350 346Q376 350 382 334M350 346Q360 372 378 370M350 346Q334 366 344 380M350 346Q324 344 318 358M350 346Q338 324 322 324" /></g>
+              <circle class="hub" cx="350" cy="346" r="7" />
+            </g>
+            <rect class="tank" x="604" y="146" width="172" height="226" rx="10" />
+            <g clip-path="url(#tank-clip)"><path class="water" id="tank-water" d="" /></g>
+            <path class="legs" d="M630 372V404M750 372V404" />
+            <g class="tag" id="tag-suhu"><path d="M484 304V262" /><circle cx="484" cy="240" r="23" /><text x="484" y="249">S</text></g>
+            <g class="tag" id="tag-getar"><path d="M410 330L424 270" /><circle cx="424" cy="248" r="23" /><text x="424" y="257">G</text></g>
+            <g class="tag" id="tag-tekan"><path d="M350 180H302" /><circle cx="280" cy="180" r="23" /><text x="280" y="189">T</text></g>
+            <g class="tag" id="tag-level"><path d="M776 220H812" /><circle cx="835" cy="220" r="23" /><text x="835" y="229">L</text></g>
+            <text class="lbl" x="105" y="236">Bak air</text><text class="lbl" x="690" y="430">Tangki</text><text class="lbl" x="426" y="430">Pompa dan motor</text>
+          </svg>
+          <div class="controls">
+            <label class="ctl">Beban pompa <output id="o-load">55%</output><input type="range" id="c-load" min="0" max="100" value="55" /></label>
+            <label class="ctl">Batas peringatan suhu <output id="o-limit">75 °C</output><input type="range" id="c-limit" min="55" max="90" value="75" /></label>
+            <label class="sw"><input type="checkbox" id="c-wear" /><span>Bantalan mulai aus</span></label>
+            <button type="button" class="plain" id="c-pause">Jeda simulasi</button>
+          </div>
+        </div>
+
+        <div class="phone" role="group" aria-label="Contoh pesan di ponsel penanggung jawab">
+          <p class="phone-top"><b>Ponsel penanggung jawab</b><span id="clock">14.00</span></p>
+          <ol id="msgs" aria-live="polite"></ol>
+          <p class="phone-empty" id="msg-empty">Belum ada pesan. Selama semua angka normal, ponsel ini diam.</p>
+        </div>
+
+        <div class="reads" id="reads"></div>
+      </section>
+      <p class="wrap note">Layarnya sengaja abu-abu. Seperti di ruang kontrol sungguhan, warna baru muncul saat ada yang perlu ditangani.</p>
+
+      <section class="band" id="shift">
+        <div class="wrap">
+          <h2>Keliling tiap jam pun masih bisa kelewatan</h2>
+          <p class="lede">Ini contoh suhu satu mesin selama satu shift. Dua kali suhunya melewati batas. Pilih seberapa sering petugas mencatat, lalu lihat berapa yang tertangkap.</p>
+          <fieldset class="seg" id="patrol">
+            <legend>Frekuensi pencatatan</legend>
+            <label><input type="radio" name="patrol" value="240" /><span>4 jam</span></label>
+            <label><input type="radio" name="patrol" value="120" /><span>2 jam</span></label>
+            <label><input type="radio" name="patrol" value="60" checked /><span>1 jam</span></label>
+            <label><input type="radio" name="patrol" value="30" /><span>30 menit</span></label>
+            <label><input type="radio" name="patrol" value="1" /><span>Sensor</span></label>
+          </fieldset>
+          <div class="chart" id="chart"></div>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="wrap split" id="jalur">
+        <div>
+          <h2>Tidak ada Wi-Fi di lokasi? Ada jalur lain</h2>
+          <p class="lede">Cara mengirim data bergantung pada jarak dan sinyal. Isi kondisi lokasi Anda untuk melihat perkiraan jalurnya.</p>
+          <div class="site">
+            <label class="ctl">Jarak mesin ke kantor <output id="o-dist"></output><input type="range" id="c-dist" min="0" max="100" value="62" /></label>
+            <label class="sw"><input type="checkbox" id="c-wifi" /><span>Ada Wi-Fi di dekat mesin</span></label>
+            <label class="sw"><input type="checkbox" id="c-cell" checked /><span>Ada sinyal seluler</span></label>
+          </div>
+        </div>
+        <div class="route">
+          <svg viewBox="0 0 520 220" aria-hidden="true">
+            <path class="ground" d="M0 186H520" />
+            <rect class="metal" x="34" y="134" width="70" height="52" rx="6" /><path class="fins" d="M50 144V176M62 144V176M74 144V176M86 144V176" />
+            <circle class="node" cx="69" cy="112" r="11" />
+            <path class="house" d="M406 186V104L446 76L486 104V186Z" /><path class="fins" d="M430 120H462V144H430Z" />
+            <g id="mast"><path class="house" d="M258 186L270 66L282 186M262 146H278M265 112H275" /><circle class="node" cx="270" cy="60" r="9" /></g>
+            <path class="link" id="link" d="" /><circle class="packet" id="packet" r="7" />
+          </svg>
+          <h3 id="route-name" aria-live="polite"></h3>
+          <p id="route-why"></p>
+        </div>
+      </section>
+
+      <section class="band" id="ukur">
+        <div class="wrap">
+          <h2>Mulai dari pertanyaan Anda, bukan dari sensornya</h2>
+          <table class="ask-table">
+            <thead><tr><th scope="col">Yang ingin Anda tahu</th><th scope="col">Yang diukur</th><th scope="col">Dipasang di</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Apakah motor ini akan rusak?</th><td>Getaran dan suhu</td><td>Rumah bantalan, tanpa membongkar mesin</td></tr>
+              <tr><th scope="row">Mesin mana yang paling boros?</th><td>Arus dan daya listrik</td><td>Panel listrik</td></tr>
+              <tr><th scope="row">Apakah pipa bocor atau tersumbat?</th><td>Tekanan dan debit</td><td>Sebelum dan sesudah pompa</td></tr>
+              <tr><th scope="row">Kapan tangki harus diisi?</th><td>Level cairan</td><td>Atas atau dasar tangki</td></tr>
+              <tr><th scope="row">Apakah gudang aman untuk barang?</th><td>Suhu dan kelembapan</td><td>Beberapa titik di ruangan</td></tr>
+            </tbody>
+          </table>
+          <p class="lede">Biasanya kami memasang beberapa titik dulu. Setelah datanya terbukti berguna, titik lain menyusul. Anda menerima dashboard, riwayat yang bisa diunduh ke Excel, gambar pemasangan, dan pelatihan untuk tim.</p>
+        </div>
+      </section>
+
+      <section class="wrap split" id="kontak">
+        <div>
+          <h2>Mesin mana yang paling ingin Anda pantau?</h2>
+          <p class="lede">Formulir ini menyusun pesan WhatsApp, jadi Anda langsung berbicara dengan orang.</p>
+          <div class="faq">
+            <details><summary>Mesin kami sudah tua. Bisa?</summary><p>Hampir selalu bisa. Sensor dipasang di luar, misalnya di rumah bantalan atau pipa, tanpa mengubah mesinnya.</p></details>
+            <details><summary>Apakah ada biaya bulanan?</summary><p>Ada bila memakai kartu seluler atau server cloud. Rinciannya ditulis terpisah di penawaran.</p></details>
+            <details><summary>Siapa yang merawat sensornya?</summary><p>Tim Anda dilatih untuk pemeriksaan dasar. Perawatan oleh kami bisa diatur lewat kontrak.</p></details>
+          </div>
+        </div>
+        <form class="ask" data-service="IoT (Internet of Things)" novalidate>
+          <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+          <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+          <fieldset><legend>Yang ingin dipantau</legend><div class="opts">
+            <label><input type="checkbox" value="Suhu" />Suhu</label><label><input type="checkbox" value="Getaran" />Getaran</label><label><input type="checkbox" value="Tekanan" />Tekanan</label><label><input type="checkbox" value="Level tangki" />Level tangki</label><label><input type="checkbox" value="Pemakaian energi" />Energi</label>
+          </div></fieldset>
+          <label>Jumlah titik<select name="pilih" data-label="Jumlah titik pantau"><option>Belum tahu</option><option>1 sampai 5 titik</option><option>6 sampai 20 titik</option><option>Lebih dari 20 titik</option></select></label>
+          <label>Catatan (opsional)<textarea name="catatan"></textarea></label>
+          <p class="from-sim" hidden></p>
+          <button class="btn" type="submit">Susun pesan WhatsApp</button>
+          <div class="ask-out" hidden><p></p><button type="button" class="plain ask-copy">Salin pesan</button></div>
+          <div class="ask-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer><div class="wrap">
+      <p>Angka, grafik, dan batas di halaman ini adalah simulasi, bukan data pelanggan.</p>
+      <p>Layanan lain: <a href="../project-documentations/index.html">Project Documentations</a>, <a href="../video-editing/index.html">Video Editing</a>, <a href="../presentation-materials/index.html">Presentation Materials</a>, <a href="../digital-industrial/index.html">Digital Industrial</a>, <a href="../it-technician/index.html">IT Technician</a>, <a href="../sharing-knowledge/index.html">Sharing Knowledge</a>, <a href="../in-house-research/index.html">In House Research</a></p>
+    </div></footer>
+  </body>
+</html>

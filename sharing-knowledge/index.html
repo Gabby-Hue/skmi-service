@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sharing Knowledge: workshop yang Anda susun sendiri</title>
+    <meta name="description" content="Pelatihan dari praktisi untuk tim engineering dan kantor. Pilih topik, jumlah peserta, dan durasinya, lalu lihat agendanya tersusun." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Shantell+Sans:wght@400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <header class="top"><a class="logo" href="#susun">Sharing Knowledge</a><nav aria-label="Bagian halaman"><a href="#coba">Coba pelajarannya</a><a href="#pulang">Yang dibawa pulang</a></nav><a class="btn" href="#kontak">Minta jadwal</a></header>
+    <main>
+      <section class="hero" id="susun">
+        <div class="intro"><h1>Susun workshop untuk tim Anda di papan ini.</h1><p>Pematerinya praktisi yang memakai alatnya setiap hari. Tempel topiknya, agendanya tersusun sendiri.</p></div>
+        <div class="notes" id="notes" role="group" aria-label="Pilih topik"></div>
+        <div class="board">
+          <div class="agenda"><h2 id="ag-t"></h2><div id="agenda"></div></div>
+          <div class="room">
+            <div id="seats" role="img"></div>
+            <p id="room-say" aria-live="polite"></p>
+          </div>
+          <div class="tray">
+            <fieldset class="seg" id="dur"><legend>Durasi</legend><label><input type="radio" name="dur" value="0" /><span>Setengah hari</span></label><label><input type="radio" name="dur" value="1" checked /><span>1 hari</span></label><label><input type="radio" name="dur" value="2" /><span>2 hari</span></label></fieldset>
+            <label class="rng"><span>Peserta <output id="o-n"></output></span><input type="range" id="n" min="4" max="40" value="12" /></label>
+            <label class="rng"><span>Porsi praktik <output id="o-p"></output></span><input type="range" id="p" min="30" max="80" step="10" value="60" /></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="coba">
+        <div>
+          <h2>Coba satu pelajaran sekarang</h2>
+          <p class="lede">Gudang punya daftar ini. Berapa jumlah semua baut? Di kelas kami, peserta langsung mengerjakan, bukan mencatat.</p>
+          <div class="task"><p id="ls-q" aria-live="polite"></p><div id="ls-o" class="opts2"></div><p id="ls-f" class="fb" role="status"></p></div>
+        </div>
+        <div class="xl"><div class="fx" aria-live="polite"><i>fx</i><span id="fx"></span></div><table id="xl"></table></div>
+      </section>
+
+      <section class="home" id="pulang">
+        <h2>Yang tetap dipakai setelah kelas selesai</h2>
+        <ul>
+          <li><b>Berkas latihan dari pekerjaan sendiri</b>Contohnya diambil dari proyek peserta, jadi langsung berguna besok paginya.</li>
+          <li><b>Rekaman dan modul</b>Yang lupa bisa membuka lagi. Yang tidak ikut tetap bisa belajar.</li>
+          <li><b>Catatan kemampuan peserta</b>Atasan tahu siapa yang siap dan siapa yang perlu didampingi.</li>
+          <li><b>Tanya jawab lanjutan</b>Pertanyaan yang muncul saat bekerja masih kami jawab.</li>
+        </ul>
+      </section>
+
+      <section class="contact" id="kontak">
+        <div><h2>Kapan tim Anda bisa belajar?</h2><p class="lede">Agenda yang Anda susun ikut masuk ke pesan WhatsApp.</p>
+          <div class="faq">
+            <details><summary>Kemampuan peserta tidak merata.</summary><p>Itu biasa. Kami memetakan kemampuan di awal, lalu membagi kelompok atau menyiapkan latihan bertingkat.</p></details>
+            <details><summary>Bisa daring?</summary><p>Bisa, dan sesinya direkam. Untuk topik praktik, kelompoknya sebaiknya lebih kecil.</p></details>
+            <details><summary>Bolehkah memakai data perusahaan kami?</summary><p>Justru kami sarankan. Berkas hanya dipakai di sesi Anda dan tidak dibagikan ke pihak lain.</p></details>
+          </div></div>
+        <form class="ask" data-service="Sharing Knowledge" novalidate>
+          <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+          <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+          <fieldset><legend>Peserta</legend><div class="opts"><label><input type="checkbox" value="Tim engineering" />Engineering</label><label><input type="checkbox" value="Drafter" />Drafter</label><label><input type="checkbox" value="Staf kantor" />Staf kantor</label><label><input type="checkbox" value="Produksi" />Produksi</label></div></fieldset>
+          <label>Tempat<select name="pilih" data-label="Tempat"><option>Di kantor kami</option><option>Di tempat Anda</option><option>Daring</option><option>Belum tahu</option></select></label>
+          <label>Catatan (opsional)<textarea name="catatan"></textarea></label>
+          <p class="from-sim" hidden></p>
+          <button class="btn" type="submit">Susun pesan WhatsApp</button>
+          <div class="ask-out" hidden><p></p><button type="button" class="btn2 ask-copy">Salin pesan</button></div>
+          <div class="ask-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>Agenda di halaman ini adalah perkiraan. Silabus akhir disusun setelah kemampuan peserta dipetakan.</p>
+      <p>Layanan lain: <a href="../project-documentations/index.html">Project Documentations</a>, <a href="../video-editing/index.html">Video Editing</a>, <a href="../presentation-materials/index.html">Presentation Materials</a>, <a href="../digital-industrial/index.html">Digital Industrial</a>, <a href="../it-technician/index.html">IT Technician</a>, <a href="../internet-of-things/index.html">IoT</a>, <a href="../in-house-research/index.html">In House Research</a></p>
+    </footer>
+  </body>
+</html>

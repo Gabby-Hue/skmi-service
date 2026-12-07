@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digital Industrial: laporan produksi yang terbaca saat shift berjalan</title>
+    <meta name="description" content="Kami mengganti form kertas di lantai produksi dengan isian di tablet, supaya supervisor tahu mesin berhenti saat itu juga. Coba jadi operatornya di halaman ini." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Big+Shoulders+Display:wght@700..900&family=Kalam:wght@400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="#lini">Digital Industrial</a>
+      <nav aria-label="Bagian halaman"><a href="#terlambat">Kertas atau tablet</a><a href="#form">Ubah form</a><a href="#mulai">Mulai kecil</a></nav>
+      <a class="btn" href="#kontak">Jadwalkan kunjungan pabrik</a>
+    </header>
+
+    <main>
+      <section class="intro" id="lini">
+        <h1>Mesin berhenti. Catat sekarang, atau baru ketahuan besok.</h1>
+        <p>Kami mengganti form kertas di lantai produksi dengan isian di tablet. Di bawah ini lini contoh yang sedang berjalan, dan Anda operatornya.</p>
+      </section>
+
+      <section class="floor" aria-label="Simulasi lini produksi">
+        <canvas id="line" role="img" aria-label="Lini produksi kotak perkakas: press, las, cat, dan rakit"></canvas>
+        <div class="stations" id="stations" role="group" aria-label="Pilih mesin"></div>
+
+        <div class="desks">
+          <div class="tablet">
+            <p class="who">Tablet operator</p>
+            <h2 id="op-name"></h2>
+            <p id="op-msg" aria-live="polite"></p>
+            <div id="op-btns" class="op-btns"></div>
+          </div>
+
+          <div class="board">
+            <p class="who">Layar supervisor<span><b id="clock">06.00</b><button type="button" id="pause">Jeda</button></span></p>
+            <div class="kpis">
+              <div><strong id="k-unit">0</strong><span id="k-target"></span></div>
+              <div><strong id="k-down">0</strong><span>menit berhenti</span></div>
+              <div><strong id="k-rej">0</strong><span>reject</span></div>
+            </div>
+            <div class="pace" aria-hidden="true"><i id="pace"></i><u id="pace-t"></u></div>
+            <h3>Penyebab berhenti</h3>
+            <div id="causes"></div>
+          </div>
+        </div>
+      </section>
+      <p class="sim-note">Simulasi: satu detik di sini sama dengan empat menit di pabrik.</p>
+
+      <div class="belt" aria-hidden="true"><span class="cargo c-paper"></span></div>
+
+      <section class="late" id="terlambat">
+        <h2>Mesin berhenti pukul <output id="l-time">08.20</output></h2>
+        <label class="rng">Geser jam kejadiannya<input type="range" id="l-in" min="0" max="470" step="10" value="140" /></label>
+        <div class="race">
+          <div class="r-row"><b>Form kertas</b><div class="track"><i class="gap" id="gap-p"></i><u style="--x:29.63%"><em>Form dikumpulkan<br />14.00</em></u><u style="--x:37.04%"><em>Diketik ke Excel<br />16.00</em></u><u class="end" style="--x:100%"><em>Dibaca supervisor<br />besok 09.00</em></u></div></div>
+          <div class="r-row"><b>Tablet</b><div class="track"><i class="gap now" id="gap-d"></i></div></div>
+        </div>
+        <p class="late-sum">Dengan kertas, supervisor tahu setelah <strong id="l-paper"></strong>. Dengan tablet, menit itu juga.</p>
+        <p class="sim-note">Contoh alur: form dikumpulkan di akhir shift, direkap sore hari, dibahas di rapat pagi.</p>
+      </section>
+
+      <div class="belt" aria-hidden="true"><span class="cargo c-tablet"></span></div>
+
+      <section class="forms" id="form">
+        <h2>Pilih form yang paling merepotkan</h2>
+        <p class="lede">Isiannya tetap sama, jadi operator tidak belajar dari nol. Yang hilang adalah tulisan sulit dibaca dan ketik ulang. Coba isi tabletnya.</p>
+        <div class="picks" id="picks" role="group" aria-label="Pilih form"></div>
+        <div class="convert">
+          <div class="paper" id="paper"></div>
+          <div class="tablet t2" id="digital"></div>
+        </div>
+      </section>
+
+      <section class="start" id="mulai">
+        <div>
+          <h2>Mulai dari satu lini, bukan satu pabrik</h2>
+          <ol id="stages">
+            <li><button type="button" aria-pressed="true"><b>Kunjungan</b><span>Kami mengikuti form Anda dari operator sampai meja manajer.</span></button></li>
+            <li><button type="button" aria-pressed="false"><b>Uji di satu lini</b><span>Satu form dipakai sungguhan selama beberapa minggu.</span></button></li>
+            <li><button type="button" aria-pressed="false"><b>Perbaikan</b><span>Isian dan tombol diubah mengikuti masukan operator.</span></button></li>
+            <li><button type="button" aria-pressed="false"><b>Perluasan</b><span>Lini lain menyusul, operator dan admin dilatih.</span></button></li>
+          </ol>
+        </div>
+        <svg class="plan" id="plan" viewBox="0 0 560 470" data-s="0" role="img" aria-label="Denah pabrik dengan enam lini produksi dan satu kantor">
+          <rect class="p-wall" x="6" y="6" width="548" height="458" />
+          <path class="p-lane" d="M400 6V464M6 236H400" />
+          <g id="p-lines"></g>
+          <rect class="p-off" x="428" y="36" width="102" height="130" /><text x="479" y="109">Kantor</text>
+          <path class="p-walk" d="M83 204V236H414V100H428" />
+        </svg>
+      </section>
+
+      <section class="contact" id="kontak">
+        <div>
+          <h2>Ajak kami ke lantai produksi</h2>
+          <p class="lede">Formulir ini menyusun pesan WhatsApp. Siapkan satu contoh form yang dipakai sekarang.</p>
+          <div class="faq">
+            <details><summary>Operator kami tidak terbiasa dengan komputer.</summary><p>Tombolnya besar, pilihannya tinggal tekan, dan urutannya mengikuti form kertas yang sudah mereka kenal.</p></details>
+            <details><summary>Apakah harus mengganti ERP?</summary><p>Tidak. Aplikasi ini mengisi bagian yang belum tertangani. Datanya bisa diekspor ke Excel atau disambungkan ke ERP Anda.</p></details>
+            <details><summary>Sinyal di pabrik lemah.</summary><p>Jaringan diperiksa saat kunjungan. Di area tanpa sinyal, isian bisa disimpan dulu lalu dikirim saat tersambung.</p></details>
+            <details><summary>Datanya disimpan di mana?</summary><p>Di server milik Anda atau layanan cloud. Pilihannya dibahas saat pemetaan.</p></details>
+          </div>
+        </div>
+        <form class="ask" data-service="Digital Industrial" novalidate>
+          <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+          <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+          <fieldset><legend>Yang ingin didigitalkan</legend><div class="opts">
+            <label><input type="checkbox" value="Laporan produksi" />Produksi</label><label><input type="checkbox" value="Perawatan mesin" />Perawatan</label><label><input type="checkbox" value="Checklist mutu dan K3" />Mutu dan K3</label><label><input type="checkbox" value="Stok" />Stok</label><label><input type="checkbox" value="Dashboard" />Dashboard</label>
+          </div></fieldset>
+          <label>Pencatatan sekarang<select name="pilih" data-label="Pencatatan sekarang"><option>Kertas</option><option>Excel</option><option>Campuran kertas dan Excel</option><option>Sudah ada sistem, ingin ditambah</option></select></label>
+          <label>Catatan (opsional)<textarea name="catatan"></textarea></label>
+          <p class="from-sim" hidden></p>
+          <button class="btn" type="submit">Susun pesan WhatsApp</button>
+          <div class="ask-out" hidden><p></p><button type="button" class="btn2 ask-copy">Salin pesan</button></div>
+          <div class="ask-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Lini, angka, dan isi form di halaman ini adalah contoh.</p>
+      <p>Layanan lain: <a href="../project-documentations/index.html">Project Documentations</a>, <a href="../video-editing/index.html">Video Editing</a>, <a href="../presentation-materials/index.html">Presentation Materials</a>, <a href="../it-technician/index.html">IT Technician</a>, <a href="../sharing-knowledge/index.html">Sharing Knowledge</a>, <a href="../internet-of-things/index.html">IoT</a>, <a href="../in-house-research/index.html">In House Research</a></p>
+    </footer>
+  </body>
+</html>

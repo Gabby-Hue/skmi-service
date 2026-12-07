@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>In House Research: ide Anda diuji sebelum diproduksi</title>
+    <meta name="description" content="Kajian, prototipe, dan pengujian untuk ide produk atau perbaikan proses. Coba menguji satu rancangan langsung di halaman ini." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <header class="top"><a class="logo" href="#uji">Riset In-House</a><nav aria-label="Bagian halaman"><a href="#berhenti">Titik keputusan</a><a href="#bentuk">Bentuk riset</a></nav><a class="btn" href="#kontak">Ajukan topik riset</a></header>
+    <main>
+      <section class="hero" id="uji">
+        <div class="lead"><h1>Patahkan di sini dulu, sebelum patah di tangan pelanggan.</h1>
+          <div><p>Kami mengkaji, membuat prototipe, dan menguji ide Anda. Cobalah satu: rancang dudukan rak yang memenuhi ketiga syarat ini.</p>
+          <ul class="goals" id="goals"><li data-g="kuat">Menahan beban 50 kg</li><li data-g="lentur">Melentur paling banyak 8 mm</li><li data-g="ringan">Berat paling banyak 0,6 kg</li></ul></div>
+        </div>
+        <div class="bench">
+          <div class="rig">
+            <svg id="rig" viewBox="0 0 700 400" role="img" aria-label="Batang dijepit di dinding dan dibebani di ujungnya. Warnanya menunjukkan tegangan."></svg>
+            <div class="legend" aria-hidden="true"><span>Tegangan rendah</span><i></i><span>Batas bahan</span></div>
+          </div>
+          <div class="ctrl">
+            <fieldset class="mat" id="mat"><legend>Bahan</legend></fieldset>
+            <label class="rng"><span>Tebal <output id="o-t"></output></span><input type="range" id="t" min="4" max="24" value="8" /></label>
+            <p class="mass">Berat batang <b id="o-m"></b></p>
+            <button type="button" class="btn" id="go">Uji 50 kg</button>
+            <button type="button" class="btn2" id="break">Uji sampai rusak</button>
+            <p id="say" aria-live="polite"></p>
+          </div>
+          <figure class="curve"><figcaption>Beban (kg) terhadap lenturan (mm)</figcaption><svg id="curve" viewBox="0 0 400 270" role="img" aria-label="Kurva beban terhadap lenturan dari semua percobaan"></svg></figure>
+          <div class="book"><h2>Buku percobaan</h2><div class="sc"><table><thead><tr><th scope="col">No.</th><th scope="col">Rancangan</th><th scope="col">Berat</th><th scope="col">Lentur</th><th scope="col">Hasil</th></tr></thead><tbody id="trials"><tr class="blank"><td colspan="5">Belum ada percobaan. Yang gagal pun nanti tetap ditulis di sini.</td></tr></tbody></table></div></div>
+        </div>
+        <p class="foot">Simulasi memakai rumus batang terjepit satu ujung, panjang 300 mm dan lebar 40 mm, dengan sifat bahan umum. Pengujian sungguhan memakai contoh fisik.</p>
+      </section>
+
+      <section class="gate" id="berhenti">
+        <div><h2>Ternyata idenya tidak layak. Kapan Anda ingin tahu?</h2><p class="lede">Di akhir tiap tahap ada keputusan: lanjut, ubah, atau berhenti. Pilih tahap saat masalahnya ditemukan.</p></div>
+        <div class="stages" id="stages" role="group" aria-label="Tahap saat masalah ditemukan"></div>
+        <p class="spent" id="spent" aria-live="polite"></p>
+        <p class="foot">Perbandingan biaya antar tahap adalah contoh. Angka sebenarnya ditulis di rencana riset Anda.</p>
+      </section>
+
+      <section class="kinds" id="bentuk">
+        <h2>Pertanyaan yang biasa kami terima</h2>
+        <dl>
+          <div><dt>Apakah ide ini masuk akal?</dt><dd>Kajian kelayakan: telaah teknis, pilihan bahan, dan perkiraan biaya.</dd></div>
+          <div><dt>Apakah bentuknya cukup kuat?</dt><dd>Desain dan simulasi: model 3D dan analisis sebelum ada barang fisik.</dd></div>
+          <div><dt>Bisakah kami memegangnya dulu?</dt><dd>Prototipe: cetak 3D, fabrikasi, atau rangkaian elektronik.</dd></div>
+          <div><dt>Apakah tahan dipakai?</dt><dd>Pengujian: rencana uji, pengambilan data, dan perbandingan dengan target.</dd></div>
+          <div><dt>Mengapa reject kami tinggi?</dt><dd>Perbaikan proses: percobaan terencana di lini Anda.</dd></div>
+        </dl>
+        <p class="lede">Anda menerima laporan dengan data uji, berkas desain, prototipe, dan catatan semua percobaan, termasuk yang gagal.</p>
+      </section>
+
+      <section class="contact" id="kontak">
+        <div><h2>Apa yang ingin Anda buktikan?</h2><p class="lede">Cukup gambaran umum dulu. Formulir ini menyusun pesan WhatsApp untuk Anda.</p>
+          <div class="faq">
+            <details><summary>Hasil riset milik siapa?</summary><p>Kepemilikan hasil dan kekayaan intelektual ditulis di perjanjian sebelum pekerjaan mulai.</p></details>
+            <details><summary>Ide kami masih rahasia.</summary><p>Perjanjian kerahasiaan ditandatangani sebelum Anda menceritakan detailnya.</p></details>
+            <details><summary>Berapa lama satu riset?</summary><p>Tergantung lingkupnya. Kajian lebih singkat daripada prototipe dan pengujian. Perkiraannya diberikan bersama rencana tahapan.</p></details>
+          </div></div>
+        <form class="ask" data-service="In House Research (R&amp;D)" novalidate>
+          <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+          <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+          <fieldset><legend>Yang dibutuhkan</legend><div class="opts"><label><input type="checkbox" value="Kajian kelayakan" />Kajian</label><label><input type="checkbox" value="Desain dan simulasi" />Simulasi</label><label><input type="checkbox" value="Prototipe" />Prototipe</label><label><input type="checkbox" value="Pengujian" />Pengujian</label><label><input type="checkbox" value="Perbaikan proses" />Perbaikan proses</label></div></fieldset>
+          <label>Tahap ide<select name="pilih" data-label="Tahap ide"><option>Baru gagasan</option><option>Sudah ada sketsa atau konsep</option><option>Sudah ada prototipe, perlu diuji</option><option>Produk sudah ada, ingin diperbaiki</option></select></label>
+          <label>Catatan (opsional)<textarea name="catatan"></textarea></label>
+          <p class="from-sim" hidden></p>
+          <button class="btn" type="submit">Susun pesan WhatsApp</button>
+          <div class="ask-out" hidden><p></p><button type="button" class="btn2 ask-copy">Salin pesan</button></div>
+          <div class="ask-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>Simulasi di halaman ini untuk ilustrasi, bukan dasar perancangan.</p>
+      <p>Layanan lain: <a href="../project-documentations/index.html">Project Documentations</a>, <a href="../video-editing/index.html">Video Editing</a>, <a href="../presentation-materials/index.html">Presentation Materials</a>, <a href="../digital-industrial/index.html">Digital Industrial</a>, <a href="../it-technician/index.html">IT Technician</a>, <a href="../sharing-knowledge/index.html">Sharing Knowledge</a>, <a href="../internet-of-things/index.html">IoT</a></p>
+    </footer>
+  </body>
+</html>

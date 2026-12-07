@@ -1,0 +1,18 @@
+/* Kerangka formulir untuk halaman yang punya desain sendiri. Warna dan sudut diatur lewat variabel di tiap halaman. */
+[hidden] { display: none !important; }
+.ask { display: grid; gap: 18px; background: var(--ask-bg); color: var(--ask-ink); padding: clamp(20px, 3vw, 34px); border-radius: var(--ask-r); }
+.ask label, .ask legend { display: grid; gap: 6px; font-weight: 600; font-size: 16px; padding: 0; }
+.ask input:not([type="checkbox"]), .ask select, .ask textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--ask-line); border-radius: var(--ask-r-in); background: var(--ask-field); }
+.ask textarea { min-height: 84px; resize: vertical; }
+.ask [aria-invalid="true"] { border-color: var(--ask-err) !important; }
+.ask .err { color: var(--ask-err); font-size: 14.5px; font-weight: 500; }
+.ask .err:empty { display: none; }
+.ask fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ask legend { margin-bottom: 8px; }
+.ask .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask .opts label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--ask-line); border-radius: var(--ask-r-in); font-weight: 500; font-size: 15px; cursor: pointer; }
+.ask .opts label:has(:checked) { border-color: currentColor; }
+.ask .opts input { margin: 0; width: 17px; height: 17px; accent-color: var(--ask-accent); }
+.ask .from-sim { font-size: 15px; margin: 0; padding-top: 14px; border-top: 1px solid var(--ask-line); }
+.ask .ask-out { display: grid; gap: 12px; justify-items: start; padding: 14px; border: 1.5px dashed var(--ask-line); border-radius: var(--ask-r-in); }
+.ask .ask-out p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15.5px; }

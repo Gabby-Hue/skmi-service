@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Materi Presentasi: slide yang dipahami sekali lihat</title>
+    <meta name="description" content="Kami menyusun ulang bahan Anda menjadi slide yang runtut dan mudah dibaca, untuk tender, direksi, dan pelatihan. Geser untuk merapikan slide contohnya." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/ask.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/config.js" defer></script>
+    <script src="main.js" defer></script>
+    <script src="../assets/ask.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="s s1" id="rapikan" aria-label="Merapikan slide">
+        <div class="s1-text">
+          <p class="logo">Materi Presentasi</p>
+          <h1>Geser sampai slide ini bisa dibaca.</h1>
+          <p>Kami mengerjakan ini untuk bahan tender, laporan direksi, dan pelatihan Anda. Angkanya tidak berubah, cara menampilkannya yang berubah.</p>
+          <label class="rng">Rapikan<input type="range" id="tidy" min="0" max="100" value="0" /></label>
+          <p class="say" id="tidy-say" aria-live="polite"></p>
+        </div>
+        <div class="frame"><div class="deck" id="deck" role="img" aria-label="Slide laporan progres yang berubah dari tabel padat menjadi grafik"></div></div>
+      </section>
+
+      <section class="s s2" id="pertanyaan" aria-label="Satu data, tiga pertanyaan">
+        <div>
+          <h2>Grafik yang benar bergantung pada pertanyaannya</h2>
+          <div class="qs" id="qs" role="group" aria-label="Pilih pertanyaan"></div>
+        </div>
+        <div class="viz"><h3 id="viz-t" aria-live="polite"></h3><svg id="viz" viewBox="0 0 700 400" role="img" aria-label="Grafik progres bulanan"></svg></div>
+      </section>
+
+      <section class="s s3" id="judul" aria-label="Judul yang menyampaikan pesan">
+        <h2>Orang sibuk hanya membaca judulnya</h2>
+        <p class="lede">Klik judul slide yang biasa dipakai, lihat versi yang langsung menyampaikan isinya.</p>
+        <div class="titles" id="titles"></div>
+      </section>
+
+      <section class="s s4" id="waktu" aria-label="Menghitung jumlah slide">
+        <div>
+          <h2>Anda punya <output id="t-out">20</output> menit</h2>
+          <label class="rng">Durasi presentasi<input type="range" id="t-min" min="5" max="60" step="5" value="20" /></label>
+          <fieldset class="aud" id="aud"><legend>Siapa yang menonton?</legend>
+            <label><input type="radio" name="aud" value="direksi" checked /><span>Direksi</span></label>
+            <label><input type="radio" name="aud" value="panitia tender" /><span>Panitia tender</span></label>
+            <label><input type="radio" name="aud" value="tim teknis" /><span>Tim teknis</span></label>
+          </fieldset>
+          <p class="say" id="plan-say" aria-live="polite"></p>
+        </div>
+        <div class="outline" id="outline"></div>
+      </section>
+
+      <section class="s s5" id="hasil" aria-label="Yang Anda terima">
+        <h2>Berkasnya tetap milik Anda dan bisa disunting sendiri</h2>
+        <div class="cols">
+          <div><h3>Anda mengirim</h3><p>Draf atau poin isi, data dalam Excel, logo, dan tanggal presentasinya.</p></div>
+          <div><h3>Kami menyusun kerangka</h3><p>Urutan dan judul tiap slide dikirim dulu. Desain dimulai setelah Anda setuju.</p></div>
+          <div><h3>Anda menerima</h3><p>PowerPoint atau Google Slides, versi PDF, dan templat induk untuk presentasi berikutnya.</p></div>
+        </div>
+        <div class="faq">
+          <details><summary>Bisa dikerjakan mendadak?</summary><p>Tergantung jumlah slide dan kesiapan bahan. Sebutkan tanggalnya, kami jawab terus terang sanggup atau tidak.</p></details>
+          <details><summary>Datanya rahasia.</summary><p>Berkas hanya dibuka tim yang mengerjakan. Perjanjian kerahasiaan bisa ditandatangani lebih dulu.</p></details>
+        </div>
+      </section>
+
+      <section class="s s6" id="kontak" aria-label="Kontak">
+        <div><h2>Kapan presentasinya?</h2><p class="lede">Formulir ini menyusun pesan WhatsApp. Bahannya bisa dikirim setelah percakapan dimulai.</p></div>
+        <form class="ask" data-service="Presentation Materials" novalidate>
+          <label>Nama Anda<input name="nama" autocomplete="name" aria-describedby="e-nama" /><span class="err" id="e-nama" role="alert"></span></label>
+          <label>Nama perusahaan<input name="pt" autocomplete="organization" /></label>
+          <fieldset><legend>Untuk keperluan</legend><div class="opts">
+            <label><input type="checkbox" value="Tender" />Tender</label><label><input type="checkbox" value="Laporan direksi" />Direksi</label><label><input type="checkbox" value="Templat perusahaan" />Templat</label><label><input type="checkbox" value="Materi pelatihan" />Pelatihan</label>
+          </div></fieldset>
+          <label>Jumlah slide<select name="pilih" data-label="Jumlah slide"><option>Belum tahu</option><option>Sampai 15 slide</option><option>16 sampai 40 slide</option><option>Lebih dari 40 slide</option></select></label>
+          <label>Tanggal dan catatan (opsional)<textarea name="catatan"></textarea></label>
+          <p class="from-sim" hidden></p>
+          <button class="btn" type="submit">Susun pesan WhatsApp</button>
+          <div class="ask-out" hidden><p></p><button type="button" class="btn2 ask-copy">Salin pesan</button></div>
+          <div class="ask-status" role="status"></div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>Data di semua grafik halaman ini adalah contoh.</p>
+      <p>Layanan lain: <a href="../project-documentations/index.html">Project Documentations</a>, <a href="../video-editing/index.html">Video Editing</a>, <a href="../digital-industrial/index.html">Digital Industrial</a>, <a href="../it-technician/index.html">IT Technician</a>, <a href="../sharing-knowledge/index.html">Sharing Knowledge</a>, <a href="../internet-of-things/index.html">IoT</a>, <a href="../in-house-research/index.html">In House Research</a></p>
+    </footer>
+    <nav class="pager" aria-label="Pindah slide"><button type="button" id="prev">Sebelumnya</button><span id="pg">1 / 6</span><button type="button" id="next">Berikutnya</button></nav>
+  </body>
+</html>
