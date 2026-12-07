@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ask.css" />
     <style>
       * { box-sizing: border-box; margin: 0; }
       body {
@@ -16,29 +17,33 @@
         color: #18181b;
         background: #f8fafc;
         min-height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
       .wrap {
+        width: 100%;
         max-width: 1320px;
         margin: 0 auto;
-        padding: 24px clamp(16px, 3vw, 40px) 40px;
+        padding: 24px clamp(16px, 3vw, 40px) 32px;
+        flex: 1;
       }
       header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 12px 24px;
+        gap: 14px 24px;
         padding-bottom: 18px;
-        margin-bottom: 22px;
+        margin-bottom: 18px;
         border-bottom: 1px solid #e2e8f0;
       }
-      .brand-head { display: flex; align-items: center; gap: 12px; }
-      .brand-head img { width: 38px; height: 42px; object-fit: contain; flex: none; }
+      .brand-head { display: flex; align-items: center; gap: 14px; }
+      .brand-head img { height: 44px; width: auto; max-width: 140px; object-fit: contain; flex: none; }
       .brand-head i[data-logo] {
         display: grid;
         place-items: center;
-        width: 38px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         flex: none;
         border: 1.5px dashed #94a3b8;
         border-radius: 8px;
@@ -49,7 +54,58 @@
       }
       .brand-head small { display: block; font-size: 12.5px; color: #64748b; font-weight: 600; }
       h1 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -0.025em; }
-      header p { font-size: 14px; color: #475569; max-width: 42ch; }
+      .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .btn-cta, .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 0 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .btn-cta { background: #0f172a; color: #fff; }
+      .btn-cta:hover { background: #1e293b; }
+      .btn-ghost { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+      .btn-ghost:hover { border-color: #0f172a; background: #f8fafc; }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 20px;
+        margin-bottom: 18px;
+      }
+      .search-box {
+        position: relative;
+        flex: 1 1 280px;
+        max-width: 400px;
+      }
+      .search-box svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        pointer-events: none;
+      }
+      .search-box input {
+        width: 100%;
+        height: 40px;
+        padding: 0 14px 0 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        font: inherit;
+        font-size: 14px;
+        color: #0f172a;
+      }
+      .search-box input:focus { outline: 2px solid #0f172a; outline-offset: -1px; }
+      .summary { font-size: 13.5px; color: #64748b; font-weight: 500; }
 
       .cols {
         display: grid;
@@ -60,6 +116,7 @@
       .col {
         background: #fff;
         border: 1px solid #e2e8f0;
+        border-top: 3px solid var(--col-accent, #0f172a);
         border-radius: 12px;
         padding: 16px;
       }
@@ -88,19 +145,17 @@
         border-radius: 999px;
       }
       ul { list-style: none; padding: 0; display: grid; gap: 6px; }
-      li a, li .soon {
+      li[hidden] { display: none; }
+      li a {
         display: flex;
         align-items: center;
         gap: 10px;
         padding: 9px 11px;
         border-radius: 8px;
-        border: 1px solid transparent;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
         text-decoration: none;
         color: inherit;
-      }
-      li a {
-        background: #f8fafc;
-        border-color: #e2e8f0;
         transition: background 0.15s, border-color 0.15s, transform 0.15s;
       }
       li a:hover, li a:focus-visible {
@@ -122,21 +177,39 @@
       .arr { flex: none; display: inline-flex; align-items: center; color: #94a3b8; transition: color 0.15s, transform 0.15s; }
       li a:hover .arr { color: #0f172a; transform: translateX(2px); }
 
-      li .soon {
-        border: 1px dashed #e2e8f0;
+      li a.soon {
+        border-style: dashed;
         background: #fcfcfd;
-        color: #64748b;
       }
-      li .soon b { font-size: 14px; font-weight: 600; color: #475569; }
+      li a.soon b { font-size: 14px; font-weight: 600; color: #334155; }
       .tag {
         flex: none;
         font-size: 11px;
         font-weight: 700;
-        color: #64748b;
-        background: #f1f5f9;
-        padding: 2px 7px;
+        color: #0369a1;
+        background: #e0f2fe;
+        padding: 2px 8px;
         border-radius: 999px;
       }
+
+      footer.site-foot {
+        border-top: 1px solid #e2e8f0;
+        background: #fff;
+      }
+      .foot-in {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 18px clamp(16px, 3vw, 40px);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 24px;
+        font-size: 14px;
+        color: #475569;
+      }
+      .foot-in .hubungi { margin: 0; font-size: 14px; gap: 6px 18px; }
+      .foot-in .hubungi a { color: #0f172a; min-height: 36px; }
 
       @media (max-width: 960px) {
         .cols { grid-template-columns: minmax(0, 1fr); }
@@ -159,32 +232,43 @@
             <h1>Produk &amp; Jasa</h1>
           </div>
         </div>
-        <p>Pilih layanan untuk mencoba simulasinya langsung.</p>
+        <div class="head-actions">
+          <a class="btn-ghost" href="https://skmi.co.id" target="_blank" rel="noopener">Website skmi.co.id</a>
+          <a class="btn-cta" id="wa-top" href="https://wa.me/6281210910303" target="_blank" rel="noopener">Chat WhatsApp</a>
+        </div>
       </header>
 
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <input type="search" id="cari" placeholder="Cari layanan (mis. 3D, IoT, video, pipe)..." aria-label="Cari layanan" />
+        </div>
+        <p class="summary" id="ringkasan">14 halaman simulasi aktif &middot; 12 konsultasi langsung via WhatsApp</p>
+      </div>
+
       <main class="cols">
-        <section class="col" aria-labelledby="h-engineering">
+        <section class="col" style="--col-accent:#0284c7" aria-labelledby="h-engineering">
           <div class="col-head">
             <h2 id="h-engineering">Product &amp; Engineering</h2>
             <span>12</span>
           </div>
           <ul>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>3D Modelling</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>2D Drafting</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Parametric Design</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Software / Tools (VBA)</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>3D Pipeline on Plant Area</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Isometric Pipe Drawing</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Structure Analyze</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Foundation Analyze</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Pipe Analyze</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Digital Product</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Spare Part Supply</b></div><span class="tag">Segera</span></div></li>
-            <li><div class="soon"><i class="dot"></i><div class="info"><b>Product (Design &amp; Build)</b></div><span class="tag">Segera</span></div></li>
+            <li><a class="soon" data-ask="3D Modelling" href="#"><i class="dot"></i><div class="info"><b>3D Modelling</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="2D Drafting" href="#"><i class="dot"></i><div class="info"><b>2D Drafting</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Parametric Design" href="#"><i class="dot"></i><div class="info"><b>Parametric Design</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Software / Tools (VBA)" href="#"><i class="dot"></i><div class="info"><b>Software / Tools (VBA)</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="3D Pipeline on Plant Area" href="#"><i class="dot"></i><div class="info"><b>3D Pipeline on Plant Area</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Isometric Pipe Drawing" href="#"><i class="dot"></i><div class="info"><b>Isometric Pipe Drawing</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Structure Analyze" href="#"><i class="dot"></i><div class="info"><b>Structure Analyze</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Foundation Analyze" href="#"><i class="dot"></i><div class="info"><b>Foundation Analyze</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Pipe Analyze" href="#"><i class="dot"></i><div class="info"><b>Pipe Analyze</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Digital Product" href="#"><i class="dot"></i><div class="info"><b>Digital Product</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Spare Part Supply" href="#"><i class="dot"></i><div class="info"><b>Spare Part Supply</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Product (Design &amp; Build)" href="#"><i class="dot"></i><div class="info"><b>Product (Design &amp; Build)</b></div><span class="tag">Tanya WA</span></a></li>
           </ul>
         </section>
 
-        <section class="col" aria-labelledby="h-tender">
+        <section class="col" style="--col-accent:#1c5797" aria-labelledby="h-tender">
           <div class="col-head">
             <h2 id="h-tender">Tender &amp; Marketing</h2>
             <span>6</span>
@@ -199,7 +283,7 @@
           </ul>
         </section>
 
-        <section class="col" aria-labelledby="h-office">
+        <section class="col" style="--col-accent:#2c6e5b" aria-labelledby="h-office">
           <div class="col-head">
             <h2 id="h-office">Office &amp; Industrial</h2>
             <span>8</span>
@@ -217,5 +301,47 @@
         </section>
       </main>
     </div>
+
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p><b data-nama>Nama Perusahaan</b></p>
+        <p class="hubungi">
+          <span data-kontak="whatsapp">Nomor WhatsApp</span>
+          <span data-kontak="email">Email</span>
+          <span data-kontak="website">Alamat website</span>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var site = window.SITE || {};
+        var wa = String(site.whatsapp || "").replace(/\D/g, "");
+        var brand = site.brand ? " " + site.brand : "";
+        var waTop = document.getElementById("wa-top");
+        if (waTop && wa) {
+          waTop.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo" + brand + ", saya ingin berkonsultasi mengenai produk & jasa.");
+        }
+        document.querySelectorAll("a[data-ask]").forEach(function (a) {
+          var svc = a.getAttribute("data-ask");
+          a.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo" + brand + ", saya ingin bertanya tentang layanan " + svc + ".");
+          a.target = "_blank";
+          a.rel = "noopener";
+        });
+        var cari = document.getElementById("cari");
+        var ringkas = document.getElementById("ringkasan");
+        var items = Array.prototype.slice.call(document.querySelectorAll(".col li"));
+        cari.addEventListener("input", function () {
+          var q = cari.value.trim().toLowerCase();
+          var tampil = 0;
+          items.forEach(function (li) {
+            var cocok = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+            li.hidden = !cocok;
+            if (cocok) tampil++;
+          });
+          ringkas.textContent = q ? tampil + " layanan ditemukan" : "14 halaman simulasi aktif \u00b7 12 konsultasi langsung via WhatsApp";
+        });
+      });
+    </script>
   </body>
 </html>

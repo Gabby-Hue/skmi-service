@@ -37,6 +37,18 @@
   setKontak("email", ID.email, "mailto:" + ID.email);
   setKontak("website", ID.website, "https://" + String(ID.website || "").replace(/^https?:\/\//, ""), true);
 
+  if (assetBase === "../assets/") {
+    semua("footer p").forEach(function (p) {
+      if (p.textContent.indexOf("Layanan lain:") === 0 && !p.querySelector('a[href="../index.html"]')) {
+        var a = document.createElement("a");
+        a.href = "../index.html";
+        a.textContent = "Semua Layanan";
+        p.insertBefore(document.createTextNode(", "), p.querySelector("a"));
+        p.insertBefore(a, p.firstChild.nextSibling);
+      }
+    });
+  }
+
   var form = document.querySelector("form.ask");
   if (!form) return;
   var q = function (s) { return form.querySelector(s); };
