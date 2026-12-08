@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suplai Suku Cadang | CV SKM Indonesia</title>
+    <meta name="description" content="Suplai suku cadang mesin industri dari nomor part, foto nameplate, atau sampel. Part yang sudah tidak diproduksi bisa dibuatkan." />
+    <meta property="og:title" content="Suplai Suku Cadang | CV SKM Indonesia" />
+    <meta property="og:description" content="Suplai suku cadang mesin industri dari nomor part, foto nameplate, atau sampel. Part yang sudah tidak diproduksi bisa dibuatkan." />
+    <meta name="theme-color" content="#26221c" />
+    <link rel="icon" type="image/png" href="ikon.png" />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="suku">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><img src="logo.png" width="246" height="88" alt="SKMI" /><span><b>Suplai Suku Cadang</b><small>CV SKM Indonesia</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#jenis">Jenis part</a><a href="#simulasi">Part pompa</a><a href="#perangkat">Perangkat</a><a href="#data">Data part</a></nav>
+        <a class="btn btn-primary" href="#kontak">Minta penawaran</a>
+      </div>
+    </header>
+
+    <main id="isi">
+      <section class="hero-foto" id="atas"><div class="wrap">
+        <div class="hf-teks"><div><p class="kicker">Untuk pompa, mesin, dan panel listrik</p><h1><span class="kata"><span style="--i: 0">Suku</span></span> <span class="kata"><span style="--i: 1">cadang</span></span> <span class="kata"><span style="--i: 2">mesin,</span></span> <span class="kata"><span style="--i: 3">dicari</span></span> <span class="kata"><span style="--i: 4">sampai</span></span> <span class="kata"><span style="--i: 5">cocok</span></span></h1></div><div><p class="lede">Kirim nomor part, foto, atau sampelnya. Kami carikan, lalu sampaikan harga dan waktu datangnya.</p><div class="cta-row"><a class="btn btn-primary" href="#kontak">Minta penawaran</a><a class="btn btn-line" href="https://wa.me/6281210910303">Chat WhatsApp</a></div><ul class="cek"><li>Part asli atau setara, disebutkan jelas</li><li>Semua harga dalam satu penawaran</li><li>Bisa dibuatkan bila sudah tidak dijual</li></ul></div></div>
+        <div class="hf-foto"><img src="hero.webp" width="1900" height="1265" fetchpriority="high" alt="Mekanik memeriksa roda gigi dan bearing yang dibongkar di meja kerja" /></div>
+      </div></section>
+
+      <section id="jenis">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Jenis part</p><h2>Part yang sering diminta</h2></div><p class="head-lede">Part Anda tidak ada di sini? Tetap kirimkan datanya.</p></div>
+          <ul class="jenis empatan">
+            <li><img src="elemen.webp" width="1000" height="750" loading="lazy" alt="Roda gigi dan piringan kopling dari dekat" /><div><h3>Elemen mesin</h3><p>Bearing, roda gigi, sabuk, rantai, dan kopling.</p></div></li>
+            <li><img src="pompa.webp" width="1000" height="750" loading="lazy" alt="Katup yang dibongkar dengan gasket, baut, dan roda putarnya" /><div><h3>Pompa dan pipa</h3><p>Impeller, mechanical seal, gasket, dan katup.</p></div></li>
+            <li><img src="listrik.webp" width="1000" height="750" loading="lazy" alt="Panel listrik berisi pemutus arus dan relai" /><div><h3>Listrik dan instrumen</h3><p>Sensor, relai, pemutus arus, dan alat ukur.</p></div></li>
+            <li><img src="khusus.webp" width="1000" height="750" loading="lazy" alt="Poros baja sedang dibubut" /><div><h3>Buatan khusus</h3><p>Dibuat dari sampel atau gambar bila sudah tidak dijual.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="simulasi" class="putih">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Buka pompanya, pilih partnya</h2></div><p class="head-lede">Geser sampai terurai, lalu tandai part yang Anda butuhkan.</p></div>
+          <div class="sim">
+            <div class="atur">
+              <div><label for="buka">Pompa dibuka <output id="o-buka" for="buka"></output></label><input type="range" id="buka" min="0" max="20" step="1" value="20" /></div>
+              <ul class="part" id="part"><li><button type="button" aria-pressed="false" data-n="0"><b>1</b>Rumah pompa</button></li><li><button type="button" aria-pressed="false" data-n="1"><b>2</b>Impeller</button></li><li><button type="button" aria-pressed="false" data-n="2"><b>3</b>Tutup belakang</button></li><li><button type="button" aria-pressed="false" data-n="3"><b>4</b>Mechanical seal</button></li><li><button type="button" aria-pressed="false" data-n="4"><b>5</b>Poros</button></li><li><button type="button" aria-pressed="false" data-n="5"><b>6</b>Bearing</button></li><li><button type="button" aria-pressed="false" data-n="6"><b>7</b>Rumah bearing</button></li><li><button type="button" aria-pressed="false" data-n="7"><b>8</b>Kopling</button></li></ul>
+              <button type="button" class="btn btn-primary" id="putar">Buka pompa</button>
+              <small>Pompa sentrifugal satu tingkat. Bentuk dan susunan tiap merek bisa berbeda.</small>
+            </div>
+            <div class="gbr">
+              <div class="model" id="model"><img src="sim/20-0.webp" width="1200" height="800" loading="lazy" alt="Model pompa sentrifugal yang terurai menjadi delapan part sepanjang porosnya" /><button type="button" class="titik" aria-pressed="false" aria-label="Rumah pompa" title="Rumah pompa" data-n="0" style="left: 11%; top: 40.3%">1</button><button type="button" class="titik" aria-pressed="false" aria-label="Impeller" title="Impeller" data-n="1" style="left: 23.3%; top: 58.7%">2</button><button type="button" class="titik" aria-pressed="false" aria-label="Tutup belakang" title="Tutup belakang" data-n="2" style="left: 31.7%; top: 38.6%">3</button><button type="button" class="titik" aria-pressed="false" aria-label="Mechanical seal" title="Mechanical seal" data-n="3" style="left: 38.9%; top: 50.8%">4</button><button type="button" class="titik" aria-pressed="false" aria-label="Poros" title="Poros" data-n="4" style="left: 52.1%; top: 44.6%">5</button><button type="button" class="titik" aria-pressed="false" aria-label="Bearing" title="Bearing" data-n="5" style="left: 63.8%; top: 47.9%">6</button><button type="button" class="titik" aria-pressed="false" aria-label="Rumah bearing" title="Rumah bearing" data-n="6" style="left: 72.2%; top: 36.5%">7</button><button type="button" class="titik" aria-pressed="false" aria-label="Kopling" title="Kopling" data-n="7" style="left: 87.7%; top: 36.4%">8</button><script type="application/json" id="letak">[[[37.7,27.8],[41.9,56.7],[44.7,28.5],[47.9,47.9],[54.2,40.8],[51.6,49.3],[57.3,32.5],[70.9,34.1]],[[37.4,27.9],[41.7,56.7],[44.6,28.6],[47.8,47.9],[54.2,40.8],[51.7,49.3],[57.5,32.5],[71.1,34.1]],[[36.5,28.2],[41.1,56.8],[44.1,28.8],[47.6,48],[54.1,40.9],[52.1,49.2],[58,32.6],[71.8,34.1]],[[35.3,28.7],[40.2,56.9],[43.5,29.2],[47.1,48.1],[54,41],[52.8,49.2],[58.8,32.7],[72.8,34.1]],[[33.6,29.3],[39.1,57.1],[42.7,29.7],[46.6,48.3],[53.9,41.2],[53.5,49.1],[59.8,32.8],[74,34.2]],[[31.7,30],[37.7,57.3],[41.7,30.3],[45.9,48.5],[53.8,41.4],[54.5,48.9],[61,33],[75.5,34.2]],[[29.6,30.9],[36.2,57.5],[40.7,30.9],[45.2,48.7],[53.7,41.6],[55.5,48.8],[62.3,33.2],[77,34.3]],[[27.4,31.8],[34.6,57.7],[39.6,31.6],[44.4,48.9],[53.5,41.9],[56.5,48.7],[63.6,33.4],[78.6,34.4]],[[25.1,32.7],[33.1,57.9],[38.5,32.4],[43.6,49.2],[53.4,42.2],[57.6,48.6],[64.9,33.6],[80.1,34.5]],[[23,33.7],[31.6,58.1],[37.4,33.1],[42.9,49.4],[53.2,42.5],[58.6,48.4],[66.1,33.9],[81.6,34.6]],[[20.9,34.6],[30.1,58.2],[36.4,33.9],[42.2,49.6],[53,42.8],[59.5,48.3],[67.3,34.2],[82.9,34.8]],[[18.9,35.5],[28.8,58.4],[35.5,34.6],[41.5,49.8],[52.9,43],[60.4,48.2],[68.4,34.5],[84.1,35]],[[17.2,36.4],[27.6,58.5],[34.6,35.3],[40.9,50],[52.7,43.3],[61.2,48.1],[69.3,34.8],[85,35.2]],[[15.7,37.2],[26.5,58.6],[33.9,36],[40.4,50.2],[52.6,43.6],[61.9,48.1],[70.1,35.1],[85.9,35.4]],[[14.4,38],[25.6,58.7],[33.3,36.6],[40,50.4],[52.5,43.8],[62.4,48],[70.7,35.4],[86.5,35.6]],[[13.3,38.6],[24.9,58.7],[32.8,37.2],[39.6,50.5],[52.4,44],[62.9,48],[71.2,35.7],[86.9,35.8]],[[12.5,39.2],[24.3,58.7],[32.4,37.7],[39.4,50.6],[52.3,44.2],[63.2,47.9],[71.6,36],[87.3,36]],[[11.8,39.7],[23.9,58.7],[32.1,38],[39.1,50.7],[52.2,44.4],[63.5,47.9],[71.9,36.2],[87.5,36.2]],[[11.4,40],[23.6,58.7],[31.9,38.3],[39,50.7],[52.1,44.5],[63.7,47.9],[72.1,36.4],[87.6,36.3]],[[11.1,40.2],[23.4,58.7],[31.8,38.5],[38.9,50.8],[52.1,44.6],[63.8,47.9],[72.2,36.5],[87.7,36.4]],[[11,40.3],[23.3,58.7],[31.7,38.6],[38.9,50.8],[52.1,44.6],[63.8,47.9],[72.2,36.5],[87.7,36.4]]]</script></div>
+              <p class="hasil" id="hasil" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="perangkat">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Perangkat industri</p><h2>Perangkat panel dan kontrol</h2></div><p class="head-lede">Untuk mengganti yang rusak atau melengkapi panel baru.</p></div>
+          <ul class="jenis layar">
+            <li><img src="alat-hmi.webp" width="900" height="562" loading="lazy" alt="HMI dengan grafik di layarnya" /><div><h3>HMI dan PLC</h3><p>Layar dan pengendali mesin dalam satu unit.</p></div></li>
+            <li><img src="alat-panel.webp" width="900" height="562" loading="lazy" alt="Panel PC industri tampak depan" /><div><h3>Panel PC</h3><p>Komputer layar sentuh untuk ruang produksi.</p></div></li>
+            <li><img src="alat-layar.webp" width="900" height="562" loading="lazy" alt="Layar industri lebar tampak depan" /><div><h3>Layar industri</h3><p>Layar besar untuk ruang kontrol.</p></div></li>
+            <li><img src="alat-komputer.webp" width="900" height="562" loading="lazy" alt="Komputer industri kecil dengan sirip pendingin" /><div><h3>Komputer tanpa kipas</h3><p>Pendinginnya tertutup, aman dari debu.</p></div></li>
+            <li><img src="alat-tablet.webp" width="900" height="562" loading="lazy" alt="Tablet dengan bingkai karet tebal" /><div><h3>Tablet lapangan</h3><p>Tahan banting dan air, untuk kerja di luar.</p></div></li>
+            <li><img src="alat-tekanan.webp" width="900" height="562" loading="lazy" alt="Pressure switch dari tiga sisi" /><div><h3>Pressure switch</h3><p>Membaca tekanan dan mengendalikan pompa.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+
+      <section class="" id="data">
+        <div class="wrap belah">
+          <div class="belah-foto"><img src="detail.webp" width="1500" height="1125" loading="lazy" alt="Pelat nama motor listrik berisi tipe, tegangan, daya, dan putaran" style="object-position: 58% 60%" /></div>
+          <div class="belah-isi"><p class="kicker">Data part</p><h2>Cukup satu dari tiga data part ini</h2>
+          <dl class="rinci"><div><dt>Nomor part</dt><dd>Paling cepat dicari. Biasanya tercetak di part lama atau buku manual</dd></div><div><dt>Foto pelat nama</dt><dd>Dari tipe dan nomor serinya kami telusuri part yang sesuai</dd></div><div><dt>Sampel atau ukuran</dt><dd>Untuk part tanpa nomor, atau yang akan dibuatkan</dd></div></dl></div>
+        </div>
+      </section>
+
+
+      <section class="putih" id="cara">
+        <div class="wrap belah kanan">
+          <div class="belah-foto"><img src="langkah1.webp" width="1500" height="1125" loading="lazy" alt="Bearing aksial yang dibuka di samping tumpukan ring baja" /></div>
+          <div class="belah-isi"><p class="kicker">Cara pesan</p><h2>Dari daftar sampai part datang</h2>
+          <ol class="urut"><li><b class="no">01</b><h3>Kirim daftar</h3><p>Nama part, nomor atau ukurannya, dan jumlahnya.</p></li><li><b class="no">02</b><h3>Kecocokan diperiksa</h3><p>Data part kami cocokkan sebelum membuat penawaran.</p></li><li><b class="no">03</b><h3>Part dikirim</h3><p>Anda pilih yang jadi dipesan, kami kirim ke lokasi.</p></li></ol></div>
+        </div>
+      </section>
+
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Minta penawaran</p><h2>Kirim daftar part Anda</h2>
+            <p class="head-lede">Banyak part cukup dalam satu pesan. Fotonya bisa menyusul di WhatsApp.</p>
+            <div class="siap"><h3>Tertulis di penawaran</h3><dl class="rinci"><div><dt>Asli atau setara</dt><dd>Disebutkan jelas untuk tiap part</dd></div><div><dt>Harga tiap part</dt><dd>Semua part dalam satu dokumen</dd></div><div><dt>Waktu datang</dt><dd>Supaya jadwal perbaikan bisa disusun</dd></div></dl></div>
+            <p class="hubungi"><a href="https://wa.me/6281210910303">WhatsApp 0812 1091 0303</a> <a href="mailto:sales@skmi.co.id">sales@skmi.co.id</a> <a href="https://skmi.co.id">skmi.co.id</a></p>
+          </div>
+          <form class="form" id="form" data-layanan="suplai suku cadang" novalidate>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Part yang dibutuhkan<textarea name="Part" rows="2" placeholder="Tulis di sini, atau tandai di model pompa di atas"></textarea></label>
+            <label>Mesin atau catatan<textarea name="Kebutuhan" rows="3" placeholder="Contoh: pompa air proses, seal bocor, butuh minggu ini"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b>CV SKM Indonesia</b></p>
+        <nav aria-label="Layanan lain"><a href="../analisis-struktur/index.html">Analisis Struktur</a><a href="../analisis-pondasi/index.html">Analisis Pondasi</a><a href="../analisis-pipa/index.html">Analisis Pipa</a><a href="../produk-digital/index.html">Produk Digital</a><a href="../rancang-bangun/index.html">Rancang Bangun Produk</a></nav>
+        <small>Simulasi dan gambar analisis adalah ilustrasi 3D. Foto alat dari katalog produk, foto lain dari Wikimedia Commons, <a href="kredit.html">lihat kredit</a>.</small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Minta penawaran</a><a class="btn btn-line" href="https://wa.me/6281210910303">WhatsApp</a></div>
+  </body>
+</html>

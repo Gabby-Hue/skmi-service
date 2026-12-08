@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rancang Bangun Produk | CV SKM Indonesia</title>
+    <meta name="description" content="Rancang bangun alat industri: konveyor, rangka, jig, dan modifikasi mesin. Model 3D, gambar kerja, fabrikasi, dan uji oleh satu tim." />
+    <meta property="og:title" content="Rancang Bangun Produk | CV SKM Indonesia" />
+    <meta property="og:description" content="Rancang bangun alat industri: konveyor, rangka, jig, dan modifikasi mesin. Model 3D, gambar kerja, fabrikasi, dan uji oleh satu tim." />
+    <meta name="theme-color" content="#1f4d3a" />
+    <link rel="icon" type="image/png" href="ikon.png" />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="rancang">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><img src="logo.png" width="246" height="88" alt="SKMI" /><span><b>Rancang Bangun Produk</b><small>CV SKM Indonesia</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#tahap">Tahapan</a><a href="#simulasi">Simulasi roller</a><a href="#contoh">Contoh alat</a><a href="#lingkup">Yang kami buat</a></nav>
+        <a class="btn btn-primary" href="#kontak">Konsultasi</a>
+      </div>
+    </header>
+
+    <main id="isi">
+      <section class="hero-foto" id="atas"><div class="wrap">
+        <div class="hf-teks"><div><p class="kicker">Untuk pabrik, gudang, dan bengkel</p><h1><span class="kata"><span style="--i: 0">Alat</span></span> <span class="kata"><span style="--i: 1">industri,</span></span> <span class="kata"><span style="--i: 2">dirancang</span></span> <span class="kata"><span style="--i: 3">dan</span></span> <span class="kata"><span style="--i: 4">dibuat</span></span> <span class="kata"><span style="--i: 5">satu</span></span> <span class="kata"><span style="--i: 6">tim</span></span></h1></div><div><p class="lede">Dari cerita pertama, model 3D, gambar kerja, dan fabrikasi, sampai alatnya diuji dengan beban kerjanya.</p><div class="cta-row"><a class="btn btn-primary" href="#kontak">Konsultasi alat</a><a class="btn btn-line" href="https://wa.me/6281210910303">Chat WhatsApp</a></div></div></div>
+        <div class="hf-foto"><img src="hero.webp" width="1900" height="1266" fetchpriority="high" alt="Pekerja memotong balok baja dengan api, percikannya menyebar" /></div>
+      </div></section>
+
+      <section id="tahap">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Tahapan</p><h2>Satu konveyor, empat tahap</h2></div><p class="head-lede">Fabrikasi dimulai setelah Anda menyetujui modelnya.</p></div>
+          <ol class="jenis empatan tahap">
+            <li><img src="tahap1.webp" width="1000" height="760" loading="lazy" alt="Dua orang membahas tumpukan karton yang akan dipindahkan" /><div><h3><b>1</b> Kebutuhan</h3><p>Apa yang dipindahkan, seberapa berat, dan di ruang mana.</p></div></li>
+            <li><img src="tahap2.webp" width="1000" height="760" loading="lazy" alt="Gambar garis konveyor roller" /><div><h3><b>2</b> Desain</h3><p>Model 3D dan gambar kerja untuk Anda periksa.</p></div></li>
+            <li><img src="tahap3.webp" width="1000" height="760" loading="lazy" alt="Rangka konveyor sedang dilas" /><div><h3><b>3</b> Fabrikasi</h3><p>Dipotong, dilas, dan dirakit mengikuti gambar.</p></div></li>
+            <li><img src="tahap4.webp" width="1000" height="760" loading="lazy" alt="Konveyor jadi yang sedang membawa karton" /><div><h3><b>4</b> Uji</h3><p>Dicoba dengan beban kerjanya sebelum diserahkan.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="simulasi" class="putih">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Jarak roller menentukan jalannya</h2></div><p class="head-lede">Renggangkan rollernya dan lihat kapan karton mulai tersangkut.</p></div>
+          <div class="sim">
+            <div class="atur">
+              <div><label for="jarak">Jarak roller <output id="o-jarak" for="jarak"></output></label><input type="range" id="jarak" min="75" max="300" step="25" value="150" /></div>
+              <div><label for="panjang">Panjang karton <output id="o-panjang" for="panjang"></output></label><input type="range" id="panjang" min="300" max="900" step="100" value="600" /></div>
+              <dl class="angka" id="angka"></dl>
+              <button type="button" class="btn btn-primary" id="putar">Jalankan simulasi</button>
+              <small>Karton 60 kg, kapasitas 25 kg per roller. Hitungan sederhana, bukan untuk desain.</small>
+            </div>
+            <div class="gbr">
+              <div class="model" id="model"><img src="sim/3-3.webp" width="1200" height="700" loading="lazy" alt="Model konveyor roller dengan karton di atasnya, warna roller menunjukkan bebannya" /></div>
+              <p class="skala kecil">Beban tiap roller<i></i><span><em>Rendah</em><em>Batas</em></span></p>
+              <p class="hasil" id="hasil" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="contoh">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Contoh alat</p><h2>Alat yang sudah jadi</h2></div><p class="head-lede">Dari katalog kami, bisa disesuaikan dengan pekerjaan Anda.</p></div>
+          <ul class="jenis layar alat">
+            <li><img src="alat-konveyor.webp" width="1100" height="619" loading="lazy" alt="Konveyor kecil dengan sensor, kotak kontrol, dan layar hitungan" /><div><h3>Conveyor Counter</h3><p>Menghitung barang yang lewat dan mengatur jalannya konveyor.</p></div></li>
+            <li><img src="alat-gps.webp" width="1100" height="619" loading="lazy" alt="Alat GPS dipegang di lapangan bersama ponsel" /><div><h3>GPS for Site</h3><p>Mencatat titik lokasi saat survei lapangan.</p></div></li>
+            <li><img src="alat-listrik.webp" width="1100" height="619" loading="lazy" alt="Power meter kuning terpasang di dalam panel listrik" /><div><h3>Power Meter</h3><p>Dipasang di panel untuk memantau listrik.</p></div></li>
+            <li><img src="alat-air.webp" width="1100" height="619" loading="lazy" alt="Sensor air terpasang di atas bak air" /><div><h3>Water Sensor</h3><p>Membaca suhu, kekeruhan, dan ketinggian air.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+
+      <section class="putih" id="hasilnya">
+        <div class="wrap belah">
+          <div class="belah-foto"><img src="detail.webp" width="1500" height="1200" loading="lazy" alt="Roller konveyor terurai di atas gambar kerjanya" style="object-position: 62% 50%" /></div>
+          <div class="belah-isi"><p class="kicker">Yang Anda terima</p><h2>Alat jadi beserta gambarnya</h2><p class="head-lede">Jadi alat mudah dirawat dan bisa dibuat lagi.</p>
+          <dl class="rinci"><div><dt>Model 3D</dt><dd>Melihat bentuk dan ukurannya sebelum dibuat</dd></div><div><dt>Gambar kerja</dt><dd>Pegangan untuk perawatan dan pembuatan ulang</dd></div><div><dt>Barang jadi</dt><dd>Dibuat mengikuti gambar yang disetujui</dd></div><div><dt>Catatan uji</dt><dd>Hasil percobaan alat terhadap kebutuhannya</dd></div></dl></div>
+        </div>
+      </section>
+
+      <section class="jalur putih kiri" id="lingkup" style="--n: 4">
+        <div class="jalur-lekat"><div class="wrap">
+          <div class="jalur-isi"><p class="kicker">Yang kami buat</p><h2>Alat yang biasa kami buat</h2>
+            <ol>
+              <li class="kini"><img src="buat1.webp" width="1500" height="1125" loading="lazy" alt="Konveyor roller melengkung di gudang" /><b class="no">01</b><h3>Pemindah barang</h3><div><p>Konveyor, hopper, dan chute.</p></div></li>
+              <li><img src="buat2.webp" width="1500" height="844" loading="lazy" alt="Pelat baja sedang difrais" /><b class="no">02</b><h3>Alat bantu produksi</h3><div><p>Jig, fixture, meja kerja, dan troli.</p></div></li>
+              <li><img src="buat3.webp" width="1400" height="1867" loading="lazy" alt="Pelat bracket sedang dilas" /><b class="no">03</b><h3>Rangka dan dudukan</h3><div><p>Skid, platform kecil, dan bracket.</p></div></li>
+              <li><img src="buat4.webp" width="1400" height="2097" loading="lazy" alt="Tangan memutar roda mesin bubut" /><b class="no">04</b><h3>Modifikasi mesin</h3><div><p>Pelindung atau fungsi baru di mesin yang sudah ada.</p></div></li>
+            </ol><i class="laju"></i></div>
+          <div class="jalur-foto" aria-hidden="true"><img src="buat1.webp" width="1500" height="1125" loading="lazy" alt="" class="kini" /><img src="buat2.webp" width="1500" height="844" loading="lazy" alt="" style="object-position: 56% 50%" /><img src="buat3.webp" width="1400" height="1867" loading="lazy" alt="" style="object-position: 50% 72%" /><img src="buat4.webp" width="1400" height="2097" loading="lazy" alt="" style="object-position: 50% 40%" /></div>
+        </div></div>
+      </section>
+
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Konsultasi</p><h2>Ceritakan alat yang Anda butuhkan</h2>
+            <p class="head-lede">Sketsa tangan atau foto alat serupa bisa menyusul di WhatsApp.</p>
+            <div class="siap"><h3>Mulai dari yang Anda punya</h3><dl class="rinci"><div><dt>Cerita masalahnya</dt><dd>Pekerjaan apa yang ingin dipermudah</dd></div><div><dt>Ukuran dan berat</dt><dd>Barang yang ditangani dan ruang yang tersedia</dd></div><div><dt>Sketsa atau gambar</dt><dd>Gambar jadi kami periksa, lalu langsung dibuat</dd></div></dl></div>
+            <p class="hubungi"><a href="https://wa.me/6281210910303">WhatsApp 0812 1091 0303</a> <a href="mailto:sales@skmi.co.id">sales@skmi.co.id</a> <a href="https://skmi.co.id">skmi.co.id</a></p>
+          </div>
+          <form class="form" id="form" data-layanan="rancang bangun produk" novalidate>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Alatnya untuk apa?<textarea name="Kebutuhan" rows="3" placeholder="Contoh: memindahkan karton 50 kg dari gudang ke truk"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b>CV SKM Indonesia</b></p>
+        <nav aria-label="Layanan lain"><a href="../analisis-struktur/index.html">Analisis Struktur</a><a href="../analisis-pondasi/index.html">Analisis Pondasi</a><a href="../analisis-pipa/index.html">Analisis Pipa</a><a href="../produk-digital/index.html">Produk Digital</a><a href="../suku-cadang/index.html">Suplai Suku Cadang</a></nav>
+        <small>Simulasi dan gambar analisis adalah ilustrasi 3D. Foto alat dari katalog produk, foto lain dari Wikimedia Commons, <a href="kredit.html">lihat kredit</a>.</small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Konsultasi</a><a class="btn btn-line" href="https://wa.me/6281210910303">WhatsApp</a></div>
+  </body>
+</html>

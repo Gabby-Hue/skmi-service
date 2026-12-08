@@ -243,7 +243,7 @@
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
           <input type="search" id="cari" placeholder="Cari layanan (mis. 3D, IoT, video, pipe)..." aria-label="Cari layanan" />
         </div>
-        <p class="summary" id="ringkasan">14 halaman simulasi aktif &middot; 12 konsultasi langsung via WhatsApp</p>
+        <p class="summary" id="ringkasan">20 halaman simulasi aktif &middot; 6 konsultasi langsung via WhatsApp</p>
       </div>
 
       <main class="cols">
@@ -259,12 +259,12 @@
             <li><a class="soon" data-ask="Software / Tools (VBA)" href="#"><i class="dot"></i><div class="info"><b>Software / Tools (VBA)</b></div><span class="tag">Tanya WA</span></a></li>
             <li><a class="soon" data-ask="3D Pipeline on Plant Area" href="#"><i class="dot"></i><div class="info"><b>3D Pipeline on Plant Area</b></div><span class="tag">Tanya WA</span></a></li>
             <li><a class="soon" data-ask="Isometric Pipe Drawing" href="#"><i class="dot"></i><div class="info"><b>Isometric Pipe Drawing</b></div><span class="tag">Tanya WA</span></a></li>
-            <li><a class="soon" data-ask="Structure Analyze" href="#"><i class="dot"></i><div class="info"><b>Structure Analyze</b></div><span class="tag">Tanya WA</span></a></li>
-            <li><a class="soon" data-ask="Foundation Analyze" href="#"><i class="dot"></i><div class="info"><b>Foundation Analyze</b></div><span class="tag">Tanya WA</span></a></li>
-            <li><a class="soon" data-ask="Pipe Analyze" href="#"><i class="dot"></i><div class="info"><b>Pipe Analyze</b></div><span class="tag">Tanya WA</span></a></li>
-            <li><a class="soon" data-ask="Digital Product" href="#"><i class="dot"></i><div class="info"><b>Digital Product</b></div><span class="tag">Tanya WA</span></a></li>
-            <li><a class="soon" data-ask="Spare Part Supply" href="#"><i class="dot"></i><div class="info"><b>Spare Part Supply</b></div><span class="tag">Tanya WA</span></a></li>
-            <li><a class="soon" data-ask="Product (Design &amp; Build)" href="#"><i class="dot"></i><div class="info"><b>Product (Design &amp; Build)</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a href="analisis-struktur/index.html" style="--accent:#123a5e"><i class="dot"></i><div class="info"><b>Structure Analyze</b><small>Cek kekuatan balok saat bentangnya digeser</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="analisis-pondasi/index.html" style="--accent:#87580a"><i class="dot"></i><div class="info"><b>Foundation Analyze</b><small>Cari lebar telapak dari beban dan tanah</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="analisis-pipa/index.html" style="--accent:#7a1f1a"><i class="dot"></i><div class="info"><b>Pipe Analyze</b><small>Bandingkan jalur lurus dan loop saat pipa memuai</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="produk-digital/index.html" style="--accent:#0b4a5c"><i class="dot"></i><div class="info"><b>Digital Product</b><small>Berat truk dari timbangan masuk ke tabel</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="suku-cadang/index.html" style="--accent:#b8500b"><i class="dot"></i><div class="info"><b>Spare Part Supply</b><small>Bongkar pompa dan tandai part yang diganti</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="rancang-bangun/index.html" style="--accent:#1f4d3a"><i class="dot"></i><div class="info"><b>Product (Design &amp; Build)</b><small>Atur jarak roller konveyor untuk kartonnya</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
           </ul>
         </section>
 
@@ -339,7 +339,7 @@
             li.hidden = !cocok;
             if (cocok) tampil++;
           });
-          ringkas.textContent = q ? tampil + " layanan ditemukan" : "14 halaman simulasi aktif \u00b7 12 konsultasi langsung via WhatsApp";
+          ringkas.textContent = q ? tampil + " layanan ditemukan" : "20 halaman simulasi aktif \u00b7 6 konsultasi langsung via WhatsApp";
         });
       });
     </script>
