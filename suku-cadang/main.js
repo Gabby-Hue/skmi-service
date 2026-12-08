@@ -207,7 +207,7 @@
     g.hidden = !!nama.value.trim();
     nama.setAttribute("aria-invalid", !nama.value.trim());
     if (!nama.value.trim()) { nama.focus(); return; }
-    var t = ["Halo CV SKM Indonesia, saya ingin konsultasi " + form.getAttribute("data-layanan") + "."];
+    var t = ["Halo CV.SKM INDONESIA, saya ingin konsultasi " + form.getAttribute("data-layanan") + "."];
     Array.prototype.forEach.call(form.querySelectorAll("input, textarea"), function (i) { if (i.value.trim()) t.push(i.name + ": " + i.value.trim()); });
     window.open("https://wa.me/6281210910303?text=" + encodeURIComponent(t.join("\n")), "_blank", "noopener");
   });
