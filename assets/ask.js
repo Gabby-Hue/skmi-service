@@ -1,10 +1,53 @@
-/* Formulir WhatsApp bersama. Halaman boleh mengisi window.simNote = function () { return "..."; }
+/* Identitas bersama dan formulir WhatsApp. Halaman boleh mengisi window.simNote = function () { return "..."; }
    supaya hasil simulasi ikut masuk ke pesan. */
 (function () {
   "use strict";
-  // Nama perusahaan di footer, diambil dari assets/config.js
-  var foot = document.querySelector("footer p");
-  if (foot && SITE.brand) { var b = document.createElement("p"); b.textContent = SITE.brand; foot.before(b); }
+  var ID = window.SITE || {};
+  var semua = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var cfgScript = document.querySelector('script[src*="assets/config.js"]');
+  var assetBase = cfgScript ? cfgScript.getAttribute("src").replace(/config\.js.*$/, "") : "../assets/";
+
+  if (ID.brand) {
+    semua("[data-nama]").forEach(function (e) { e.textContent = ID.brand; });
+    document.title += " | " + ID.brand;
+  }
+  if (ID.logo) {
+    var src = /^(https?:|data:|\/|\.\.?\/)/.test(ID.logo) ? ID.logo : assetBase + ID.logo;
+    semua("[data-logo]").forEach(function (e) {
+      var i = new Image();
+      i.src = src;
+      i.alt = "";
+      e.replaceWith(i);
+    });
+  }
+
+  var waNum = String(ID.whatsapp || "").replace(/\D/g, "");
+  var salam = "Halo" + (ID.brand ? " " + ID.brand : "") + ", saya ingin ";
+  function setKontak(nama, isi, alamat, luar) {
+    if (!isi) return;
+    var el = document.querySelector("[data-kontak=" + nama + "]");
+    if (!el) return;
+    var a = document.createElement("a");
+    a.href = alamat;
+    a.textContent = isi;
+    if (luar) { a.target = "_blank"; a.rel = "noopener"; }
+    el.replaceWith(a);
+  }
+  setKontak("whatsapp", waNum && "WhatsApp " + waNum.replace(/^62/, "0").replace(/(\d{4})(?=\d)/g, "$1 "), "https://wa.me/" + waNum + "?text=" + encodeURIComponent(salam + "bertanya."), true);
+  setKontak("email", ID.email, "mailto:" + ID.email);
+  setKontak("website", ID.website, "https://" + String(ID.website || "").replace(/^https?:\/\//, ""), true);
+
+  if (assetBase === "../assets/") {
+    semua("footer p").forEach(function (p) {
+      if (p.textContent.indexOf("Layanan lain:") === 0 && !p.querySelector('a[href="../index.html"]')) {
+        var a = document.createElement("a");
+        a.href = "../index.html";
+        a.textContent = "Semua Layanan";
+        p.insertBefore(document.createTextNode(", "), p.querySelector("a"));
+        p.insertBefore(a, p.firstChild.nextSibling);
+      }
+    });
+  }
 
   var form = document.querySelector("form.ask");
   if (!form) return;
@@ -35,9 +78,8 @@
     if (cat) lines.push("Catatan: " + cat);
     text.textContent = lines.join("\n");
     out.hidden = false;
-    var wa = String(SITE.whatsapp || "").replace(/\D/g, "");
-    if (wa) window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(text.textContent), "_blank", "noopener");
-    status.textContent = wa ? "Pesan tersusun dan WhatsApp dibuka di tab baru." : "Pesan tersusun. Salin, lalu kirim lewat WhatsApp.";
+    if (waNum) window.open("https://wa.me/" + waNum + "?text=" + encodeURIComponent(text.textContent), "_blank", "noopener");
+    status.textContent = waNum ? "Pesan tersusun dan WhatsApp dibuka di tab baru." : "Pesan tersusun. Salin, lalu kirim lewat WhatsApp.";
   });
 
   q(".ask-copy").addEventListener("click", function () {

@@ -3,52 +3,355 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Layanan Office &amp; Industrial</title>
-    <meta name="description" content="Dua puluh layanan Office &amp; Industrial. Tiap halaman punya simulasi yang bisa dicoba langsung." />
+    <title>Produk &amp; Jasa</title>
+    <meta name="description" content="Daftar layanan Product &amp; Engineering, Tender &amp; Marketing, dan Office &amp; Industrial." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CV.SKM INDONESIA" />
+    <meta property="og:url" content="https://services.skmi.co.id/" />
+    <meta property="og:title" content="Produk &amp; Jasa | CV.SKM INDONESIA" />
+    <meta property="og:description" content="Daftar layanan Product &amp; Engineering, Tender &amp; Marketing, dan Office &amp; Industrial." />
+    <meta property="og:image" content="https://services.skmi.co.id/og.jpg?v=1" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@110,750&family=Barlow+Semi+Condensed:wght@600&family=Big+Shoulders+Display:wght@900&family=Dosis:wght@600&family=Familjen+Grotesk:wght@400;700&family=Rethink+Sans:wght@800&family=STIX+Two+Text:wght@500&family=Schibsted+Grotesk:wght@700&family=Shantell+Sans:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ask.css" />
     <style>
-      /* Tiap baris memakai warna dan huruf halaman tujuannya. */
       * { box-sizing: border-box; margin: 0; }
-      body { font: 400 18px/1.45 "Familjen Grotesk", system-ui, sans-serif; color: #1c1c22; background: #fff; }
-      header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 40px; padding: 30px clamp(16px, 4vw, 60px) 26px; }
-      h1 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.035em; }
-      header p { max-width: 36ch; }
-      ul { list-style: none; padding: 0; }
-      li a { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px 40px; align-items: center; min-height: max(92px, calc((100vh - 130px) / 14)); padding: 14px clamp(16px, 4vw, 60px); background: var(--b); color: var(--c); text-decoration: none; transition: padding 0.3s cubic-bezier(0.3, 0.9, 0.3, 1); }
-      li a:hover, li a:focus-visible { padding-block: 34px; }
-      li a:focus-visible { outline: 4px solid var(--c); outline-offset: -8px; }
-      b { font-size: clamp(30px, 4.2vw, 60px); line-height: 1.02; letter-spacing: -0.02em; }
-      a:hover span { text-decoration: underline; text-underline-offset: 5px; }
-      @media (max-width: 700px) { li a { grid-template-columns: minmax(0, 1fr); align-content: center; } }
-      @media (prefers-reduced-motion: reduce) { li a { transition: none; } }
+      body {
+        font: 400 15px/1.4 "Familjen Grotesk", system-ui, sans-serif;
+        color: #18181b;
+        background: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 24px clamp(16px, 3vw, 40px) 32px;
+        flex: 1;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px 24px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .brand-head { display: flex; align-items: center; gap: 14px; }
+      .brand-head img { height: 44px; width: auto; max-width: 140px; object-fit: contain; flex: none; }
+      .brand-head i[data-logo] {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        flex: none;
+        border: 1.5px dashed #94a3b8;
+        border-radius: 8px;
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+      }
+      .brand-head small { display: block; font-size: 12.5px; color: #64748b; font-weight: 600; }
+      h1 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -0.025em; }
+      .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .btn-cta, .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 0 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .btn-cta { background: #0f172a; color: #fff; }
+      .btn-cta:hover { background: #1e293b; }
+      .btn-ghost { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+      .btn-ghost:hover { border-color: #0f172a; background: #f8fafc; }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 20px;
+        margin-bottom: 18px;
+      }
+      .search-box {
+        position: relative;
+        flex: 1 1 280px;
+        max-width: 400px;
+      }
+      .search-box svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        pointer-events: none;
+      }
+      .search-box input {
+        width: 100%;
+        height: 40px;
+        padding: 0 14px 0 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        font: inherit;
+        font-size: 14px;
+        color: #0f172a;
+      }
+      .search-box input:focus { outline: 2px solid #0f172a; outline-offset: -1px; }
+      .summary { font-size: 13.5px; color: #64748b; font-weight: 500; }
+
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+      }
+      .col {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-top: 3px solid var(--col-accent, #0f172a);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .col-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .col-head h2 {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #0f172a;
+      }
+      .col-head span {
+        font-size: 12px;
+        font-weight: 700;
+        color: #64748b;
+        background: #f1f5f9;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+      li[hidden] { display: none; }
+      li a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 11px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      }
+      li a:hover, li a:focus-visible {
+        background: #fff;
+        border-color: var(--accent, #0f172a);
+        transform: translateX(2px);
+      }
+      li a:focus-visible { outline: 2px solid var(--accent, #0f172a); outline-offset: 2px; }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        flex: none;
+        background: var(--accent, #cbd5e1);
+      }
+      .info { min-width: 0; flex: 1; }
+      .info b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.25; color: #0f172a; }
+      .info small { display: block; font-size: 12.5px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .arr { flex: none; display: inline-flex; align-items: center; color: #94a3b8; transition: color 0.15s, transform 0.15s; }
+      li a:hover .arr { color: #0f172a; transform: translateX(2px); }
+
+      li a.soon {
+        border-style: dashed;
+        background: #fcfcfd;
+      }
+      li a.soon b { font-size: 14px; font-weight: 600; color: #334155; }
+      .tag {
+        flex: none;
+        font-size: 11px;
+        font-weight: 700;
+        color: #0369a1;
+        background: #e0f2fe;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      footer.site-foot {
+        border-top: 1px solid #e2e8f0;
+        background: #fff;
+      }
+      .foot-in {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 18px clamp(16px, 3vw, 40px);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 24px;
+        font-size: 14px;
+        color: #475569;
+      }
+      .foot-in .hubungi { margin: 0; font-size: 14px; gap: 6px 18px; }
+      .foot-in .hubungi a { color: #0f172a; min-height: 36px; }
+
+      @media (max-width: 960px) {
+        .cols { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        li a, .arr { transition: none; }
+        li a:hover { transform: none; }
+      }
     </style>
+    <script src="assets/config.js?v=2" defer></script>
+    <script src="assets/ask.js?v=2" defer></script>
   </head>
   <body>
-    <header><h1>Layanan Office &amp; Industrial</h1><p>Dua puluh layanan. Tiap halaman punya simulasi yang bisa dicoba langsung.</p></header>
-    <main><ul>
-      <li><a href="project-documentations/index.html" style="--b:#f3f7f9;--c:#14284b"><b style='font-family:"Dosis",sans-serif;font-weight:600'>Project Documentations</b><span>Geser waktu proyek, lihat dokumen mana yang sempat dicatat.</span></a></li>
-      <li><a href="video-editing/index.html" style="--b:#313338;--c:#f1f1ef"><b style='font-family:"Anybody",sans-serif;font-weight:750'>Video Editing</b><span>Susun klip, ganti warna, dan ubah ukuran layarnya.</span></a></li>
-      <li><a href="presentation-materials/index.html" style="--b:#b9defc;--c:#1b1f4b"><b style='font-family:"Rethink Sans",sans-serif;font-weight:800'>Presentation Materials</b><span>Rapikan slide penuh tabel menjadi satu pesan.</span></a></li>
-      <li><a href="digital-industrial/index.html" style="--b:#2c6e5b;--c:#ffffff"><b style='font-family:"Big Shoulders Display",sans-serif;font-weight:900'>Digital Industrial</b><span>Jadi operator saat mesin di lini produksi berhenti.</span></a></li>
-      <li><a href="it-technician/index.html" style="--b:#dcd6fa;--c:#231850"><b style='font-family:"Familjen Grotesk",sans-serif;font-weight:700'>IT Technician</b><span>Lacak gangguan di jaringan kantor sampai ketemu.</span></a></li>
-      <li><a href="sharing-knowledge/index.html" style="--b:#ffd25e;--c:#1d2a3a"><b style='font-family:"Shantell Sans",sans-serif;font-weight:700'>Sharing Knowledge</b><span>Susun agenda workshop di papan tulis.</span></a></li>
-      <li><a href="internet-of-things/index.html" style="--b:#c8cdd0;--c:#20272b"><b style='font-family:"Barlow Semi Condensed",sans-serif;font-weight:600'>IoT (Internet of Things)</b><span>Naikkan beban pompa sampai ponselnya berbunyi.</span></a></li>
-      <li><a href="in-house-research/index.html" style="--b:#e3efcf;--c:#20281a"><b style='font-family:"STIX Two Text",sans-serif;font-weight:500'>In House Research (R&amp;D)</b><span>Rancang batang uji, lalu patahkan.</span></a></li>
-      <li><a href="website-design/index.html" style="--b:#e6ebfa;--c:#111d4e"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Website Design</b><span>Isi nama perusahaan, lalu sempitkan layarnya.</span></a></li>
-      <li><a href="digital-company-profile/index.html" style="--b:#0b4a40;--c:#ffffff"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Digital Company Profile</b><span>Ganti pembacanya, urutan bab ikut berubah.</span></a></li>
-      <li><a href="company-profile-cetak/index.html" style="--b:#f8e6ea;--c:#471322"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Company Profile Cetak</b><span>Pilih ukuran dan halaman, lihat tebal bukunya.</span></a></li>
-      <li><a href="3d-visual-gambar/index.html" style="--b:#e0eff6;--c:#0d364b"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>3D Visual (Gambar)</b><span>Geser jamnya, satu model dilihat seharian.</span></a></li>
-      <li><a href="3d-visual-video/index.html" style="--b:#221e1b;--c:#ffb583"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>3D Visual (Video)</b><span>Pilih bentuk layar dan durasi, susun adegannya.</span></a></li>
-      <li><a href="3d-simulasi/index.html" style="--b:#e2ecf8;--c:#0e2543"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>3D Simulations</b><span>Tambah kotak, lalu tentukan perlu berapa robot.</span></a></li>
-      <li><a href="analisis-struktur/index.html" style="--b:#e4eef7;--c:#123a5e"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Analisis Struktur</b><span>Geser bentang balok sampai profilnya kurang kuat.</span></a></li>
-      <li><a href="analisis-pondasi/index.html" style="--b:#f6ecd7;--c:#2f3437"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Analisis Pondasi</b><span>Tambah beban, cari lebar telapak yang masih cukup.</span></a></li>
-      <li><a href="analisis-pipa/index.html" style="--b:#f9e8e4;--c:#7a1f1a"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Analisis Pipa</b><span>Naikkan suhu pipa, bandingkan jalur lurus dan loop.</span></a></li>
-      <li><a href="produk-digital/index.html" style="--b:#dff0f4;--c:#0b4a5c"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Produk Digital</b><span>Truk naik timbangan, beratnya masuk ke tabel.</span></a></li>
-      <li><a href="suku-cadang/index.html" style="--b:#fdeadb;--c:#26221c"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Suplai Suku Cadang</b><span>Bongkar pompa, tandai part yang perlu diganti.</span></a></li>
-      <li><a href="rancang-bangun/index.html" style="--b:#e0f0e7;--c:#1f4d3a"><b style='font-family:"Schibsted Grotesk",sans-serif;font-weight:700'>Rancang Bangun Produk</b><span>Renggangkan roller sampai kartonnya tersangkut.</span></a></li>
-    </ul></main>
+    <div class="wrap">
+      <header>
+        <div class="brand-head">
+          <i data-logo>Logo</i>
+          <div>
+            <small data-nama>Nama Perusahaan</small>
+            <h1>Produk &amp; Jasa</h1>
+          </div>
+        </div>
+        <div class="head-actions">
+          <a class="btn-ghost" href="https://skmi.co.id" target="_blank" rel="noopener">Website skmi.co.id</a>
+          <a class="btn-cta" id="wa-top" href="https://wa.me/6281210910303" target="_blank" rel="noopener">Chat WhatsApp</a>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <input type="search" id="cari" placeholder="Cari layanan (mis. 3D, IoT, video, pipe)..." aria-label="Cari layanan" />
+        </div>
+        <p class="summary" id="ringkasan">20 halaman simulasi aktif &middot; 6 konsultasi langsung via WhatsApp</p>
+      </div>
+
+      <main class="cols">
+        <section class="col" style="--col-accent:#0284c7" aria-labelledby="h-engineering">
+          <div class="col-head">
+            <h2 id="h-engineering">Product &amp; Engineering</h2>
+            <span>12</span>
+          </div>
+          <ul>
+            <li><a class="soon" data-ask="3D Modelling" href="#"><i class="dot"></i><div class="info"><b>3D Modelling</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="2D Drafting" href="#"><i class="dot"></i><div class="info"><b>2D Drafting</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Parametric Design" href="#"><i class="dot"></i><div class="info"><b>Parametric Design</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Software / Tools (VBA)" href="#"><i class="dot"></i><div class="info"><b>Software / Tools (VBA)</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="3D Pipeline on Plant Area" href="#"><i class="dot"></i><div class="info"><b>3D Pipeline on Plant Area</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a class="soon" data-ask="Isometric Pipe Drawing" href="#"><i class="dot"></i><div class="info"><b>Isometric Pipe Drawing</b></div><span class="tag">Tanya WA</span></a></li>
+            <li><a href="analisis-struktur/index.html" style="--accent:#123a5e"><i class="dot"></i><div class="info"><b>Structure Analyze</b><small>Cek kekuatan balok saat bentangnya digeser</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="analisis-pondasi/index.html" style="--accent:#87580a"><i class="dot"></i><div class="info"><b>Foundation Analyze</b><small>Cari lebar telapak dari beban dan tanah</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="analisis-pipa/index.html" style="--accent:#7a1f1a"><i class="dot"></i><div class="info"><b>Pipe Analyze</b><small>Bandingkan jalur lurus dan loop saat pipa memuai</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="produk-digital/index.html" style="--accent:#0b4a5c"><i class="dot"></i><div class="info"><b>Digital Product</b><small>Berat truk dari timbangan masuk ke tabel</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="suku-cadang/index.html" style="--accent:#b8500b"><i class="dot"></i><div class="info"><b>Spare Part Supply</b><small>Bongkar pompa dan tandai part yang diganti</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="rancang-bangun/index.html" style="--accent:#1f4d3a"><i class="dot"></i><div class="info"><b>Product (Design &amp; Build)</b><small>Atur jarak roller konveyor untuk kartonnya</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <section class="col" style="--col-accent:#1c5797" aria-labelledby="h-tender">
+          <div class="col-head">
+            <h2 id="h-tender">Tender &amp; Marketing</h2>
+            <span>6</span>
+          </div>
+          <ul>
+            <li><a href="3d-simulasi/index.html" style="--accent:#1c5797"><i class="dot"></i><div class="info"><b>3D Simulations</b><small>Simulasi jumlah kotak dan kebutuhan robot</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="3d-visual-gambar/index.html" style="--accent:#12698f"><i class="dot"></i><div class="info"><b>3D Visual (Images)</b><small>Visual 3D dilihat di berbagai jam</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="3d-visual-video/index.html" style="--accent:#a8480b"><i class="dot"></i><div class="info"><b>3D Visual (Video)</b><small>Susun adegan, durasi, dan bentuk layar</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="company-profile-cetak/index.html" style="--accent:#96294a"><i class="dot"></i><div class="info"><b>Company Profile (Hardcopy)</b><small>Pilih ukuran dan halaman buku cetak</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="digital-company-profile/index.html" style="--accent:#0b4a40"><i class="dot"></i><div class="info"><b>Digital Company Profile</b><small>Urutan bab menyesuaikan pembacanya</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="website-design/index.html" style="--accent:#2347c5"><i class="dot"></i><div class="info"><b>Website Design</b><small>Uji responsif website di berbagai layar</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <section class="col" style="--col-accent:#2c6e5b" aria-labelledby="h-office">
+          <div class="col-head">
+            <h2 id="h-office">Office &amp; Industrial</h2>
+            <span>8</span>
+          </div>
+          <ul>
+            <li><a href="project-documentations/index.html" style="--accent:#14284b"><i class="dot"></i><div class="info"><b>Project Documentations</b><small>Dokumentasi foto, progres, dan as-built</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="video-editing/index.html" style="--accent:#313338"><i class="dot"></i><div class="info"><b>Video Editing</b><small>Susun klip, warna, dan rasio layar</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="presentation-materials/index.html" style="--accent:#1b1f4b"><i class="dot"></i><div class="info"><b>Presentation Materials</b><small>Rapikan slide tabel menjadi satu pesan</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="digital-industrial/index.html" style="--accent:#2c6e5b"><i class="dot"></i><div class="info"><b>Digital Industrial</b><small>Simulasi laporan mesin lini produksi</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="it-technician/index.html" style="--accent:#231850"><i class="dot"></i><div class="info"><b>IT Technician</b><small>Lacak gangguan jaringan dan perangkat</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="sharing-knowledge/index.html" style="--accent:#d97706"><i class="dot"></i><div class="info"><b>Sharing Knowledge</b><small>Susun agenda workshop di papan tulis</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="internet-of-things/index.html" style="--accent:#334155"><i class="dot"></i><div class="info"><b>IoT (Internet of Things)</b><small>Pantau beban pompa dan alarm sensor</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+            <li><a href="in-house-research/index.html" style="--accent:#3f6212"><i class="dot"></i><div class="info"><b>In House Research (R&amp;D)</b><small>Rancang batang uji lalu uji kekuatannya</small></div><span class="arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9m-3.5-3.5L12.5 8 9 11.5"/></svg></span></a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p><b data-nama>Nama Perusahaan</b></p>
+        <p class="hubungi">
+          <span data-kontak="whatsapp">Nomor WhatsApp</span>
+          <span data-kontak="email">Email</span>
+          <span data-kontak="website">Alamat website</span>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var site = window.SITE || {};
+        var wa = String(site.whatsapp || "").replace(/\D/g, "");
+        var brand = site.brand ? " " + site.brand : "";
+        var waTop = document.getElementById("wa-top");
+        if (waTop && wa) {
+          waTop.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo" + brand + ", saya ingin berkonsultasi mengenai produk & jasa.");
+        }
+        document.querySelectorAll("a[data-ask]").forEach(function (a) {
+          var svc = a.getAttribute("data-ask");
+          a.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Halo" + brand + ", saya ingin bertanya tentang layanan " + svc + ".");
+          a.target = "_blank";
+          a.rel = "noopener";
+        });
+        var cari = document.getElementById("cari");
+        var ringkas = document.getElementById("ringkasan");
+        var items = Array.prototype.slice.call(document.querySelectorAll(".col li"));
+        cari.addEventListener("input", function () {
+          var q = cari.value.trim().toLowerCase();
+          var tampil = 0;
+          items.forEach(function (li) {
+            var cocok = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+            li.hidden = !cocok;
+            if (cocok) tampil++;
+          });
+          ringkas.textContent = q ? tampil + " layanan ditemukan" : "20 halaman simulasi aktif \u00b7 6 konsultasi langsung via WhatsApp";
+        });
+      });
+    </script>
   </body>
 </html>
