@@ -10,7 +10,7 @@
     <meta property="og:url" content="https://services.skmi.co.id/" />
     <meta property="og:title" content="Produk &amp; Jasa | CV.SKM INDONESIA" />
     <meta property="og:description" content="Daftar layanan Product &amp; Engineering, Tender &amp; Marketing, dan Office &amp; Industrial." />
-    <meta property="og:image" content="https://services.skmi.co.id/og.jpg?v=1" />
+    <meta property="og:image" content="https://services.skmi.co.id/og.jpg?v=2" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -221,6 +221,40 @@
       .foot-in .hubungi { margin: 0; font-size: 14px; gap: 6px 18px; }
       .foot-in .hubungi a { color: #0f172a; min-height: 36px; }
 
+
+      .intro { padding: clamp(20px, 4vw, 48px) 0 clamp(24px, 4vw, 40px); }
+      .brand-title { font-size: clamp(20px, 2vw, 24px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+      .intro-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 56px; align-items: end; }
+      .intro h1 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; color: #0f172a; max-width: 16ch; }
+      .intro .lede { margin-top: 0; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.55; color: #475569; max-width: 52ch; }
+      .intro .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .strip-bar { display: flex; justify-content: flex-end; margin-top: clamp(24px, 3.5vw, 40px); margin-bottom: 10px; }
+      .jeda { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+      .jeda:hover { border-color: #0f172a; }
+      .jeda:active { background: #f1f5f9; }
+      .jeda:focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
+      .jeda[hidden] { display: none; }
+      .jeda svg { flex: none; }
+      .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+      .strip a { scroll-snap-align: start; display: block; text-decoration: none; color: inherit; border-radius: 10px; }
+      .strip a:focus-visible { outline: none; }
+      .strip a:focus-visible .ph { outline: 2px solid #0f172a; outline-offset: 3px; }
+      .strip a:active .ph { transform: translateY(-1px) scale(0.985); box-shadow: none; }
+      .strip .ph { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #e2e8f0; transition: transform 0.25s, box-shadow 0.25s; }
+      .strip .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.9s ease, transform 6s ease-out; }
+      .strip .ph img.masuk { opacity: 0; transform: scale(1.06); }
+      .strip a:hover .ph { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.35); }
+      .strip .teks { transition: opacity 0.45s ease; }
+      .strip .teks.ganti { opacity: 0; }
+      .strip b { display: block; margin-top: 9px; font-size: 14.5px; color: #0f172a; }
+      .strip small { display: block; font-size: 12.5px; color: #64748b; }
+      .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 28px; margin-bottom: 14px; border-top: 1px solid #e2e8f0; }
+      .list-head h2 { font-size: 20px; letter-spacing: -0.02em; color: #0f172a; }
+      @media (max-width: 960px) {
+        .intro-grid { grid-template-columns: minmax(0, 1fr); }
+        .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      }
+      @media (prefers-reduced-motion: reduce) { .strip .ph, .strip .ph img, .strip .teks { transition: none; } .strip a:hover .ph { transform: none; } }
       @media (max-width: 960px) {
         .cols { grid-template-columns: minmax(0, 1fr); }
       }
@@ -239,7 +273,7 @@
           <i data-logo>Logo</i>
           <div>
             <small data-nama>Nama Perusahaan</small>
-            <h1>Produk &amp; Jasa</h1>
+            <p class="brand-title">Produk &amp; Jasa</p>
           </div>
         </div>
         <div class="head-actions">
@@ -248,6 +282,91 @@
         </div>
       </header>
 
+      <section class="intro">
+        <div class="intro-grid">
+          <h1>Coba simulasinya dulu, baru konsultasi.</h1>
+          <div>
+            <p class="lede">CV.SKM INDONESIA mengerjakan engineering, visual 3D, dan aplikasi digital untuk proyek dan industri. Setiap layanan di bawah punya simulasi kecil yang bisa Anda coba sebelum menghubungi kami.</p>
+            <div class="cta"><a class="btn-cta" href="#layanan"><span>Lihat <span data-jumlah>26</span> layanan</span></a></div>
+          </div>
+        </div>
+        <div class="strip-bar">
+          <button type="button" class="jeda" id="jeda" aria-pressed="false" hidden>
+            <svg class="ik-jeda" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+            <svg class="ik-putar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" hidden><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg>
+            <span>Jeda gambar</span>
+          </button>
+        </div>
+        <div class="strip" id="strip" aria-label="Contoh layanan">
+          <a href="analisis-struktur/index.html"><span class="ph"><img src="assets/beranda/analisis-struktur.webp" width="640" height="400" alt="" fetchpriority="high" /></span><span class="teks"><b>Structure Analyze</b><small>Product &amp; Engineering</small></span></a>
+          <a href="3d-simulasi/index.html"><span class="ph"><img src="assets/beranda/3d-simulasi.webp" width="640" height="400" alt="" /></span><span class="teks"><b>3D Simulations</b><small>Tender &amp; Marketing</small></span></a>
+          <a href="analisis-pipa/index.html"><span class="ph"><img src="assets/beranda/analisis-pipa.webp" width="640" height="400" alt="" /></span><span class="teks"><b>Pipe Analyze</b><small>Product &amp; Engineering</small></span></a>
+          <a href="website-design/index.html"><span class="ph"><img src="assets/beranda/website-design.webp" width="640" height="400" alt="" /></span><span class="teks"><b>Website Design</b><small>Tender &amp; Marketing</small></span></a>
+          <a href="rancang-bangun/index.html"><span class="ph"><img src="assets/beranda/rancang-bangun.webp" width="640" height="400" alt="" /></span><span class="teks"><b>Product (Design &amp; Build)</b><small>Product &amp; Engineering</small></span></a>
+        </div>
+        <script>
+          (function () {
+            var semua = [["analisis-struktur", "Structure Analyze", "Product & Engineering"], ["analisis-pondasi", "Foundation Analyze", "Product & Engineering"], ["analisis-pipa", "Pipe Analyze", "Product & Engineering"], ["produk-digital", "Digital Product", "Product & Engineering"], ["suku-cadang", "Spare Part Supply", "Product & Engineering"], ["rancang-bangun", "Product (Design & Build)", "Product & Engineering"], ["3d-simulasi", "3D Simulations", "Tender & Marketing"], ["3d-visual-gambar", "3D Visual (Images)", "Tender & Marketing"], ["company-profile-cetak", "Company Profile (Hardcopy)", "Tender & Marketing"], ["digital-company-profile", "Digital Company Profile", "Tender & Marketing"], ["website-design", "Website Design", "Tender & Marketing"]];
+            var esc = function (x) { return x.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+            var src = function (x) { return "assets/beranda/" + x[0] + ".webp"; };
+            var strip = document.getElementById("strip"), kartu = strip.children;
+
+            /* Lima kartu pertama sudah ada di HTML. Sisanya diacak dan bergantian masuk. */
+            var tampil = Array.prototype.map.call(kartu, function (a) { return a.getAttribute("href").split("/")[0]; });
+            var antre = semua.filter(function (x) { return tampil.indexOf(x[0]) === -1; });
+            for (var i = antre.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = antre[i]; antre[i] = antre[j]; antre[j] = t; }
+            var data = {};
+            semua.forEach(function (x) { data[x[0]] = x; });
+
+            /* Ganti satu kartu tiap beberapa detik. Tidak berjalan bila pengguna memilih gerak dikurangi.
+               Berhenti saat tombol jeda ditekan, saat kursor atau fokus ada di deretan, saat tab tidak dilihat,
+               dan selama 8 detik setelah deretan disentuh atau digeser di ponsel. */
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches || !antre.length) return;
+            var giliran = Math.floor(Math.random() * kartu.length), tahan = false, dijeda = false, diam = 0;
+            var tombol = document.getElementById("jeda"), label = tombol.querySelector("span");
+            tombol.hidden = false;
+            tombol.addEventListener("click", function () {
+              dijeda = !dijeda;
+              tombol.setAttribute("aria-pressed", String(dijeda));
+              label.textContent = dijeda ? "Putar gambar" : "Jeda gambar";
+              tombol.querySelector(".ik-jeda").toggleAttribute("hidden", dijeda);
+              tombol.querySelector(".ik-putar").toggleAttribute("hidden", !dijeda);
+            });
+            strip.addEventListener("mouseenter", function () { tahan = true; });
+            strip.addEventListener("mouseleave", function () { tahan = false; });
+            strip.addEventListener("focusin", function () { tahan = true; });
+            strip.addEventListener("focusout", function () { tahan = false; });
+            var sentuh = function () { diam = Date.now() + 8000; };
+            strip.addEventListener("touchstart", sentuh, { passive: true });
+            strip.addEventListener("scroll", sentuh, { passive: true });
+
+            setInterval(function () {
+              if (dijeda || tahan || document.hidden || Date.now() < diam || !antre.length) return;
+              var i = giliran, a = kartu[i], baru = antre.shift();
+              giliran = (giliran + 1) % kartu.length;
+              var img = new Image();
+              img.alt = ""; img.width = 640; img.height = 400; img.className = "masuk"; img.src = src(baru);
+              img.decode().then(function () {
+                var ph = a.querySelector(".ph"), lama = ph.querySelector("img"), teks = a.querySelector(".teks");
+                ph.appendChild(img);
+                void img.offsetWidth; img.classList.remove("masuk");
+                teks.classList.add("ganti");
+                setTimeout(function () {
+                  a.href = baru[0] + "/index.html";
+                  teks.innerHTML = "<b>" + esc(baru[1]) + "</b><small>" + esc(baru[2]) + "</small>";
+                  teks.classList.remove("ganti");
+                }, 450);
+                setTimeout(function () { lama.remove(); }, 950);
+                antre.push(data[tampil[i]]); tampil[i] = baru[0];
+              }, function () {
+                /* Gambar gagal dimuat: kartu lama tetap, gambar ini tidak dipakai lagi. */
+              });
+            }, 2600);
+          })();
+        </script>
+      </section>
+
+      <div class="list-head" id="layanan"><h2>Semua layanan</h2></div>
       <div class="toolbar">
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
@@ -341,6 +460,16 @@
         var cari = document.getElementById("cari");
         var ringkas = document.getElementById("ringkasan");
         var items = Array.prototype.slice.call(document.querySelectorAll(".col li"));
+
+        /* Jumlah layanan dihitung dari daftar, supaya tetap benar saat halaman ditambah. */
+        var total = items.length;
+        var teksRingkas = total + " halaman simulasi aktif";
+        document.querySelectorAll("[data-jumlah]").forEach(function (el) { el.textContent = total; });
+        document.querySelectorAll(".col").forEach(function (col) {
+          var angka = col.querySelector(".col-head span");
+          if (angka) angka.textContent = col.querySelectorAll("li").length;
+        });
+        ringkas.textContent = teksRingkas;
         cari.addEventListener("input", function () {
           var q = cari.value.trim().toLowerCase();
           var tampil = 0;
@@ -349,7 +478,7 @@
             li.hidden = !cocok;
             if (cocok) tampil++;
           });
-          ringkas.textContent = q ? tampil + " layanan ditemukan" : "26 halaman simulasi aktif";
+          ringkas.textContent = q ? tampil + " layanan ditemukan" : teksRingkas;
         });
       });
     </script>
