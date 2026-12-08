@@ -185,19 +185,6 @@
     /* Simulasi berjalan sekali sampai nilai awalnya saat pertama terlihat. */
     var nilai = +inp[0].value, lihat = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; lihat.disconnect(); if (!sentuh && !raf) lari(nilai, 1800); }, { threshold: 0.55 });
     lihat.observe(kotak);
-
-    /* Gambar utama berganti sekali: keadaan awal lalu hasilnya. Hanya di layar lebar, dan dilewati bila koneksi lambat. */
-    var jadi = $(".hero-img .jadi"), lewat = navigator.connection && navigator.connection.saveData;
-    if (jadi && !lewat && scrollY < 200 && matchMedia("(min-width: 961px)").matches) {
-      var awal = new Image(), batas = setTimeout(function () { awal = null; }, 2500);
-      awal.className = "awal"; awal.alt = ""; awal.src = "awal.webp";
-      Promise.all([awal.decode(), jadi.decode()]).then(function () {
-        clearTimeout(batas);
-        if (!awal) return;
-        jadi.parentNode.insertBefore(awal, jadi);
-        jadi.classList.add("tutup"); void jadi.offsetWidth; jadi.classList.remove("tutup");
-      }).catch(function () {});
-    }
   }
 
   var form = $("#form");
