@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Modelling | SKM Indonesia (SKMI)</title>
+    <meta name="description" content="Jasa 3D Modelling SKMI: model 3D mekanikal dan industri, arsitektural dan struktural, serta piping dan plant, untuk melihat dan menyempurnakan desain sebelum dikerjakan." />
+    <meta property="og:title" content="3D Modelling | SKM Indonesia (SKMI)" />
+    <meta property="og:description" content="Jasa 3D Modelling SKMI: model 3D mekanikal dan industri, arsitektural dan struktural, serta piping dan plant, untuk melihat dan menyempurnakan desain sebelum dikerjakan." />
+    <meta name="theme-color" content="#1f3148" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="skmi">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><img src="logo.webp" width="252" height="84" alt="" /><span><b>3D Modelling</b><small>SKM Indonesia (SKMI)</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#layanan">Layanan model</a><a href="#simulasi">Simulasi model</a><a href="#mulai">Cara mulai</a></nav>
+        <a class="btn btn-primary" href="#kontak">Konsultasi</a>
+      </div>
+    </header>
+
+    <main id="isi">
+      <section class="hero" id="atas">
+        <div class="hero-img"><img class="jadi" src="hero.webp" width="2000" height="1125" fetchpriority="high" alt="Gambar 2D unit pompa dari klien di samping model 3D-nya yang sudah solid dan siap ditinjau" /></div>
+        <div class="wrap hero-teks"><div>
+          <p class="kicker">Jasa 3D Modelling dari SKMI</p><h1><span class="kata"><span style="--i: 0">Lihat</span></span> <span class="kata"><span style="--i: 1">desain</span></span> <span class="kata"><span style="--i: 2">sebelum</span></span> <span class="kata"><span style="--i: 3">dibuat.</span></span></h1>
+          <p class="lede">SKMI membuat model 3D untuk mesin, bangunan, struktur, dan sistem perpipaan. Anda bisa melihat, memeriksa, dan menyempurnakan desain sebelum produksi atau konstruksi dimulai.</p>
+          <div class="cta-row"><a class="btn btn-primary" href="#kontak">Diskusikan proyek</a><a class="btn btn-line" href="https://wa.me/6281210910303">Chat WhatsApp</a></div>
+        </div></div>
+      </section>
+
+      <section class="lingkup putih" aria-label="Lingkup">
+        <div class="wrap"><h2 class="sr">Lingkup layanan</h2><ul class="empat"><li><h3>Tiga bidang pemodelan</h3><p>Mekanikal, arsitektural dan struktural, piping dan plant.</p></li><li><h3>360 derajat</h3><p>Model bisa diperiksa dari sisi mana pun.</p></li><li><h3>Tiga langkah</h3><p>Data masuk, dimodelkan, ditinjau bersama.</p></li><li><h3>Konsultasi gratis</h3><p>Ceritakan dulu kebutuhan modelnya.</p></li></ul></div>
+      </section>
+
+      <section id="layanan">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Layanan pemodelan</p><h2>Tiga bidang pemodelan, satu tim</h2></div><p class="head-lede">Dari komponen mesin sampai area pabrik, modelnya dibuat dengan ukuran yang sebenarnya.</p></div>
+          <ul class="jenis layar alat">
+            <li><img src="layanan-mekanikal.webp" width="1100" height="619" loading="lazy" alt="Render model 3D unit pompa dengan motor di atas rangka baja" /><div><h3>3D Mekanikal dan Industri</h3><p>Model mesin dan komponen industri yang akurat, untuk memastikan desainnya efisien dan bisa diproduksi.</p></div></li>
+            <li><img src="layanan-arsitektural.webp" width="1100" height="619" loading="lazy" alt="Render model 3D gedung bertingkat" /><div><h3>3D Arsitektural dan Struktural</h3><p>Model bangunan, jembatan, dan infrastruktur yang detail, untuk melihat dan mengoptimalkan desain sebelum konstruksi.</p></div></li>
+            <li><img src="layanan-piping.webp" width="1100" height="619" loading="lazy" alt="Render model 3D area plant dengan tangki dan jalur pipa" /><div><h3>3D Piping dan Plant</h3><p>Model pabrik dan sistem perpipaan, supaya perencanaan dan pemasangannya lebih akurat.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="simulasi" class="putih">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Urai rakitan, ganti tampilan</h2></div><p class="head-lede">Ini unit pompa contoh. Geser penggesernya untuk memisahkan part dan melihatnya dengan tampilan lain.</p></div>
+          <div class="sim">
+            <div class="atur">
+              <div><label for="urai">Urai rakitan <output id="o-urai" for="urai"></output></label><input type="range" id="urai" min="0" max="100" step="10" value="60" /></div>
+              <div><label for="tampilan">Tampilan <output id="o-tampilan" for="tampilan"></output></label><input type="range" id="tampilan" min="0" max="2" step="1" value="0" /></div>
+              <dl class="angka" id="angka"></dl>
+              <button type="button" class="btn btn-primary" id="putar">Jalankan simulasi</button>
+              <button type="button" class="btn btn-line" id="kirim">Simpan tampilan</button>
+              <small>Unit pompa sentrifugal contoh, 9 part dari besi cor dan baja. Angka terbaca langsung dari model, tanpa dihitung manual.</small>
+            </div>
+            <div class="gbr">
+              <div class="model" id="model"><img src="sim/6-0.webp" width="1200" height="700" loading="lazy" alt="Model 3D contoh: unit pompa sentrifugal dengan motor di atas rangka baja, bisa diurai dan diganti tampilannya" /></div>
+              <p class="hasil" id="hasil" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="lembar"><table class="data"><caption>Tampilan yang disimpan untuk tinjauan</caption>
+            <thead><tr><th scope="col">Jam</th><th scope="col">No. model</th><th scope="col">Model</th><th scope="col">Tampilan</th><th scope="col">Urai</th><th scope="col">Status</th></tr></thead>
+            <tbody id="lembar"><tr><td>09.31</td><td>M-0500</td><td>Unit pompa</td><td>Tembus</td><td>50%</td><td>Siap ditinjau</td></tr><tr><td>09.17</td><td>M-0500</td><td>Unit pompa</td><td>Solid</td><td>100%</td><td>Siap ditinjau</td></tr><tr><td>08.58</td><td>M-0500</td><td>Unit pompa</td><td>Rangka garis</td><td>Utuh</td><td>Siap ditinjau</td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="mulai">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Cara mulai</p><h2>Dari obrolan pertama sampai model diterima</h2></div><p class="head-lede">Konsultasi awal gratis, lewat WhatsApp atau email.</p></div>
+          <ul class="jenis layar">
+            <li><img src="mulai-konsultasi.webp" width="800" height="500" loading="lazy" alt="Ilustrasi percakapan konsultasi" /><div><h3>Konsultasi gratis</h3><p>Ceritakan proyek dan kebutuhannya, lewat WhatsApp atau email.</p></div></li>
+            <li><img src="mulai-data.webp" width="800" height="500" loading="lazy" alt="Ilustrasi sketsa dan data ukuran" /><div><h3>Kirim data</h3><p>Gambar, sketsa, foto, atau ukuran lapangan. Kami sampaikan lingkup pekerjaan dan penawarannya.</p></div></li>
+            <li><img src="mulai-hasil.webp" width="800" height="500" loading="lazy" alt="Ilustrasi hasil pekerjaan yang sudah jadi" /><div><h3>Terima model</h3><p>Model dikerjakan, ditinjau bersama, lalu diserahkan dalam format yang disepakati.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="jalur putih kiri" id="cara" style="--n: 3">
+        <div class="jalur-lekat"><div class="wrap">
+          <div class="jalur-isi"><p class="kicker">Alur kerja</p><h2>Dari gambar sampai model siap ditinjau</h2>
+            <ol>
+              <li class="kini"><img src="langkah1.webp" width="1500" height="1000" loading="lazy" alt="Gambar 2D tampak samping unit pompa dari klien, lengkap dengan ukuran" /><b class="no">01</b><h3>Kirim data</h3><div><p>Gambar 2D, sketsa, foto, atau ukuran lapangan. Kami pelajari dan tanyakan bagian yang belum jelas.</p></div></li>
+              <li><img src="langkah2.webp" width="1500" height="1000" loading="lazy" alt="Model 3D unit pompa yang sedang dibuat, sebagian part sudah terpasang" /><b class="no">02</b><h3>Dimodelkan</h3><div><p>Bentuk dasar dibuat lebih dulu, lalu detail dan part rakitannya ditambahkan sesuai ukuran.</p></div></li>
+              <li><img src="langkah3.webp" width="1500" height="1000" loading="lazy" alt="Model 3D unit pompa yang diurai untuk diperiksa tiap part-nya" /><b class="no">03</b><h3>Ditinjau bersama</h3><div><p>Model diputar, diurai, dan diperiksa. Perubahan dikerjakan di model, sebelum produksi atau konstruksi.</p></div></li>
+            </ol><i class="laju"></i></div>
+          <div class="jalur-foto" aria-hidden="true"><img src="langkah1.webp" width="1500" height="1000" loading="lazy" alt="" class="kini" /><img src="langkah2.webp" width="1500" height="1000" loading="lazy" alt="" /><img src="langkah3.webp" width="1500" height="1000" loading="lazy" alt="" /></div>
+        </div></div>
+      </section>
+
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Konsultasi</p><h2>Siap mewujudkan desain Anda?</h2>
+            <p class="head-lede">Konsultasi awal tentang kebutuhan 3D Modelling Anda gratis. Isi formulir ini, pesannya langsung tersusun di WhatsApp.</p>
+            <div class="siap"><h3>Yang perlu diceritakan</h3><dl class="rinci"><div><dt>Data yang ada</dt><dd>Gambar 2D, sketsa, foto, atau ukuran lapangan</dd></div><div><dt>Jenis model</dt><dd>Komponen mesin, bangunan dan struktur, atau area plant dan perpipaan</dd></div><div><dt>Format dan tenggat</dt><dd>Format berkas yang dipakai tim Anda, dan kapan model dibutuhkan</dd></div></dl></div>
+            <p class="hubungi"><a href="https://wa.me/6281210910303">WhatsApp 0812 1091 0303</a> <a href="mailto:sales@skmi.web.id">sales@skmi.web.id</a> <a href="https://engineering.skmi.co.id">engineering.skmi.co.id</a></p>
+          </div>
+          <form class="form" id="form" data-layanan="3D Modelling" novalidate>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Model apa yang dibutuhkan?<textarea name="Kebutuhan" rows="3" placeholder="Misalnya: komponen mesin, struktur baja, area plant; data yang sudah ada, format berkas, tenggat"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b>SKM Indonesia (SKMI)</b></p>
+        <nav aria-label="Layanan lain"><a href="../2d-drafting/">2D Drafting</a><a href="../parametric-design/">Parametric Design</a><a href="../software-tools-vba/">Software / Tools (VBA)</a><a href="../3d-pipeline-on-plant-area/">3D Pipeline on Plant Area</a><a href="../isometric-pipe-drawing/">Isometric Pipe Drawing</a></nav>
+        <small>Gambar dan angka di halaman ini adalah contoh. Western Village Blok B4 No. 5, Sememi, Benowo, Surabaya. <a href="../">Semua layanan</a></small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Konsultasi</a><a class="btn btn-line" href="https://wa.me/6281210910303">WhatsApp</a></div>
+  </body>
+</html>

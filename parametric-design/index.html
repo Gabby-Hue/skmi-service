@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parametric Design | SKM Indonesia (SKMI)</title>
+    <meta name="description" content="Jasa Parametric Design SKMI: satu model induk dengan parameter dan aturan desain, sehingga varian ukuran baru beserta gambarnya dihasilkan tanpa menggambar ulang." />
+    <meta property="og:title" content="Parametric Design | SKM Indonesia (SKMI)" />
+    <meta property="og:description" content="Jasa Parametric Design SKMI: satu model induk dengan parameter dan aturan desain, sehingga varian ukuran baru beserta gambarnya dihasilkan tanpa menggambar ulang." />
+    <meta name="theme-color" content="#1f3148" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("gerak");</script>
+    <link rel="preload" href="huruf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer onerror="document.documentElement.classList.remove('gerak')"></script>
+  </head>
+  <body class="skmi">
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <div class="maju" aria-hidden="true"><i></i></div>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#atas"><img src="logo.webp" width="252" height="84" alt="" /><span><b>Parametric Design</b><small>SKM Indonesia (SKMI)</small></span></a>
+        <nav class="nav-links" aria-label="Bagian halaman"><a href="#manfaat">Manfaat</a><a href="#simulasi">Simulasi</a><a href="#mulai">Cara mulai</a></nav>
+        <a class="btn btn-primary" href="#kontak">Konsultasi</a>
+      </div>
+    </header>
+
+    <main id="isi">
+      <section class="hero" id="atas">
+        <div class="hero-img"><img class="jadi" src="hero.webp" width="2000" height="1125" fetchpriority="high" alt="Tabel parameter flange diganti ke Varian B; nilai turunan dan gambar kerjanya ikut terbarui" /></div>
+        <div class="wrap hero-teks"><div>
+          <p class="kicker">Jasa Parametric Design dari SKMI</p><h1><span class="kata"><span style="--i: 0">Ganti</span></span> <span class="kata"><span style="--i: 1">angka,</span></span> <span class="kata"><span style="--i: 2">gambarnya</span></span> <span class="kata"><span style="--i: 3">ikut</span></span> <span class="kata"><span style="--i: 4">berubah</span></span></h1>
+          <p class="lede">SKMI membuat model induk yang ukurannya dikendalikan parameter dan aturan desain. Saat ada varian baru, Anda cukup mengganti angkanya.</p>
+          <div class="cta-row"><a class="btn btn-primary" href="#kontak">Diskusikan proyek</a><a class="btn btn-line" href="https://wa.me/6281210910303">Chat WhatsApp</a></div>
+        </div></div>
+      </section>
+
+      <section class="lingkup putih" aria-label="Lingkup">
+        <div class="wrap"><h2 class="sr">Lingkup layanan</h2><ul class="empat"><li><h3>Satu model induk</h3><p>Dipakai untuk seluruh varian ukuran.</p></li><li><h3>Tiga langkah</h3><p>Parameter, aturan, lalu varian.</p></li><li><h3>Dua keluaran terbarui</h3><p>Model 3D dan gambar kerja 2D.</p></li><li><h3>Tanpa gambar ulang</h3><p>Varian baru cukup dengan mengganti angka.</p></li></ul></div>
+      </section>
+
+      <section id="manfaat">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Manfaat</p><h2>Yang Anda dapat dari satu model induk</h2></div><p class="head-lede">Cocok untuk produk yang bentuknya sama tetapi ukurannya banyak: flange, tangki, rangka, konveyor, dan sejenisnya.</p></div>
+          <ul class="jenis layar alat">
+            <li><img src="layanan-varian.webp" width="1100" height="619" loading="lazy" alt="Ilustrasi satu model induk yang menghasilkan beberapa varian ukuran" /><div><h3>Satu model, banyak varian</h3><p>Ukuran baru tidak dimulai dari lembar kosong. Ganti nilainya, variannya jadi.</p></div></li>
+            <li><img src="layanan-aturan.webp" width="1100" height="619" loading="lazy" alt="Ilustrasi aturan desain yang diperiksa oleh model" /><div><h3>Aturan desain tertanam</h3><p>Batas seperti jarak minimum antar lubang diperiksa oleh modelnya, bukan diingat-ingat oleh orangnya.</p></div></li>
+            <li><img src="layanan-gambar.webp" width="1100" height="619" loading="lazy" alt="Ilustrasi gambar kerja yang dimensinya mengikuti model" /><div><h3>Gambar ikut terbarui</h3><p>Dimensi di gambar kerja mengikuti model, sehingga angka di gambar dan di model tidak berselisih.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="simulasi" class="putih">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Coba sendiri</p><h2>Geser angkanya, lihat gambarnya</h2></div><p class="head-lede">Ini flange contoh dengan aturan yang disederhanakan. Coba tambah jumlah baut sampai aturannya menolak.</p></div>
+          <div class="sim">
+            <div class="atur">
+              <div><label for="baut">Jumlah baut n <output id="o-baut" for="baut"></output></label><input type="range" id="baut" min="4" max="16" step="2" value="8" /></div>
+              <div><label for="diameter">Diameter luar D <output id="o-diameter" for="diameter"></output></label><input type="range" id="diameter" min="200" max="360" step="40" value="280" /></div>
+              <dl class="angka" id="angka"></dl>
+              <button type="button" class="btn btn-primary" id="putar">Jalankan simulasi</button>
+              <button type="button" class="btn btn-line" id="kirim">Simpan varian</button>
+              <small>Lubang tengah d 80 mm dan tebal t 16 mm tetap. Gambar, aturan, dan angka adalah contoh.</small>
+            </div>
+            <div class="gbr">
+              <div class="model" id="model"><img src="sim/2-2.webp" width="1200" height="700" loading="lazy" alt="Gambar kerja flange contoh yang berubah mengikuti jumlah baut dan diameter luar" /></div>
+              <p class="hasil" id="hasil" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="lembar"><table class="data"><caption>Varian yang disimpan hari ini</caption>
+            <thead><tr><th scope="col">Jam</th><th scope="col">Varian</th><th scope="col">Diameter luar D</th><th scope="col">Jumlah baut</th><th scope="col">PCD</th><th scope="col">Massa</th></tr></thead>
+            <tbody id="lembar"><tr><td>09.31</td><td>Varian 3</td><td>360 mm</td><td>12</td><td>220 mm</td><td>11,4 kg</td></tr><tr><td>09.17</td><td>Varian 2</td><td>280 mm</td><td>8</td><td>180 mm</td><td>6,7 kg</td></tr><tr><td>08.58</td><td>Varian 1</td><td>200 mm</td><td>4</td><td>140 mm</td><td>3,2 kg</td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="mulai">
+        <div class="wrap">
+          <div class="kepala"><div><p class="kicker">Cara mulai</p><h2>Dari obrolan pertama sampai model diterima</h2></div><p class="head-lede">Konsultasi awal gratis, lewat WhatsApp atau email.</p></div>
+          <ul class="jenis layar">
+            <li><img src="mulai-konsultasi.webp" width="800" height="500" loading="lazy" alt="Ilustrasi percakapan konsultasi" /><div><h3>Ceritakan produknya</h3><p>Sampaikan produk dan rentang variannya, lewat WhatsApp atau email.</p></div></li>
+            <li><img src="mulai-data.webp" width="800" height="500" loading="lazy" alt="Ilustrasi gambar lama dan tabel ukuran" /><div><h3>Kirim data</h3><p>Gambar atau model yang sudah ada, tabel ukuran, dan aturan desain yang berlaku. Kami sampaikan lingkup pekerjaan dan penawarannya.</p></div></li>
+            <li><img src="mulai-hasil.webp" width="800" height="500" loading="lazy" alt="Ilustrasi model induk yang sudah jadi" /><div><h3>Terima model induk</h3><p>Model diuji dengan beberapa varian, lalu diserahkan bersama tabel parameter dan gambar kerjanya.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="jalur putih kiri" id="cara" style="--n: 3">
+        <div class="jalur-lekat"><div class="wrap">
+          <div class="jalur-isi"><p class="kicker">Alur kerja</p><h2>Tiga langkah, banyak varian</h2>
+            <ol>
+              <li class="kini"><img src="langkah1.webp" width="1500" height="1000" loading="lazy" alt="Tabel parameter flange: diameter luar, lubang tengah, jumlah baut, dan tebal" /><b class="no">01</b><h3>Tentukan parameter</h3><div><p>Kami pilah bersama Anda: ukuran mana yang berubah antar varian, dan mana yang selalu tetap.</p></div></li>
+              <li><img src="langkah2.webp" width="1500" height="1000" loading="lazy" alt="Daftar aturan desain flange, semua tercentang" /><b class="no">02</b><h3>Tulis aturannya</h3><div><p>Hubungan antar ukuran dan batas yang tidak boleh dilanggar ditanam di model sebagai rumus.</p></div></li>
+              <li><img src="langkah3.webp" width="1500" height="1000" loading="lazy" alt="Tiga lembar gambar flange Varian A, B, dan C dari model yang sama" /><b class="no">03</b><h3>Hasilkan varian</h3><div><p>Ganti angka di tabel, model menyesuaikan. Gambar kerja tiap varian terbit dari model yang sama.</p></div></li>
+            </ol><i class="laju"></i></div>
+          <div class="jalur-foto" aria-hidden="true"><img src="langkah1.webp" width="1500" height="1000" loading="lazy" alt="" class="kini" /><img src="langkah2.webp" width="1500" height="1000" loading="lazy" alt="" /><img src="langkah3.webp" width="1500" height="1000" loading="lazy" alt="" /></div>
+        </div></div>
+      </section>
+
+      <section class="kontak" id="kontak">
+        <div class="wrap">
+          <div class="kepala-k">
+            <p class="kicker">Konsultasi</p><h2>Punya produk dengan banyak ukuran?</h2>
+            <p class="head-lede">Ceritakan produknya kepada kami. Gambar atau model yang sudah ada bisa menyusul di WhatsApp.</p>
+            <div class="siap"><h3>Yang perlu diceritakan</h3><dl class="rinci"><div><dt>Produk dan variannya</dt><dd>Bentuk dasarnya dan daftar ukuran tiap varian</dd></div><div><dt>Data yang ada</dt><dd>Gambar atau model lama dan aturan desain yang dipakai</dd></div><div><dt>Perangkat lunak dan tenggat</dt><dd>CAD yang dipakai tim Anda dan kapan dibutuhkan</dd></div></dl></div>
+            <p class="hubungi"><a href="https://wa.me/6281210910303">WhatsApp 0812 1091 0303</a> <a href="mailto:sales@skmi.web.id">sales@skmi.web.id</a> <a href="https://engineering.skmi.co.id">engineering.skmi.co.id</a></p>
+          </div>
+          <form class="form" id="form" data-layanan="Parametric Design" novalidate>
+            <div class="baris"><label>Nama<input type="text" name="Nama" autocomplete="name" aria-describedby="galat" /></label>
+            <label>Perusahaan<input type="text" name="Perusahaan" autocomplete="organization" /></label></div>
+            <p class="galat" id="galat" role="alert" hidden>Isi nama Anda dulu.</p>
+            <label>Produk apa yang ukurannya banyak?<textarea name="Kebutuhan" rows="3" placeholder="Misalnya: flange, tangki, rangka konveyor; jumlah varian, perangkat lunak CAD, tenggat"></textarea></label>
+            <button type="submit" class="btn btn-primary">Lanjut ke WhatsApp</button>
+            <p>Pesan tersusun otomatis dan bisa Anda ubah sebelum dikirim.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b>SKM Indonesia (SKMI)</b></p>
+        <nav aria-label="Layanan lain"><a href="../2d-drafting/">2D Drafting</a><a href="../3d-modelling/">3D Modelling</a><a href="../software-tools-vba/">Software / Tools (VBA)</a><a href="../3d-pipeline-on-plant-area/">3D Pipeline on Plant Area</a><a href="../isometric-pipe-drawing/">Isometric Pipe Drawing</a></nav>
+        <small>Gambar dan angka di halaman ini adalah contoh. Western Village Blok B4 No. 5, Sememi, Benowo, Surabaya. <a href="../">Semua layanan</a></small>
+      </div>
+    </footer>
+
+    <div class="bilah" id="bilah" inert><a class="btn btn-primary" href="#kontak">Konsultasi</a><a class="btn btn-line" href="https://wa.me/6281210910303">WhatsApp</a></div>
+  </body>
+</html>
